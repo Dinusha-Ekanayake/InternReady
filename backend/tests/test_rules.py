@@ -220,6 +220,9 @@ def test_trace_lists_fired_rules_in_salience_order_per_phase():
         {"C2": "coding"},
         {"C2": []},
         {"C2": ["coding", "pizza"]},
+        {"C2": ["unknown", "coding"]},
+        {"E5": ["none", "coding"]},
+        {"C2": ["coding", "coding"]},
     ],
 )
 def test_invalid_answers_are_rejected(answers):

@@ -118,4 +118,4 @@ docs/                  InternReady_System_Plan.md (full design), IMPLEMENTATION_
   marked `review_status: "draft"`.
 - Two roles (SE, AI/ML) and four preparation areas only.
 - Backward chaining, a what-if analysis and a feedback log are future work.
-- The plan uses the middle of each time range the student picks, and says so on screen.
+- The plan uses a representative value from each time range the student picks (e.g. "3–7 days" = 5 days), and says so on screen.

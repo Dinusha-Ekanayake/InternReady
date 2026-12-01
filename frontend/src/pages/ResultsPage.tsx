@@ -65,7 +65,7 @@ function PlanTab({ result }: { result: ConsultationResult }) {
       <aside className="lg:sticky lg:top-4">
         <Schedule schedule={schedule} hoursPerDay={summary.hours_per_day} />
         <p className="mt-2 px-1 text-xs text-muted-foreground">
-          The plan uses the middle of each range you chose ({summary.days} days,{' '}
+          The plan uses a representative value from each range you chose ({summary.days} days,{' '}
           {formatHours(summary.hours_per_day)} per day).
         </p>
       </aside>

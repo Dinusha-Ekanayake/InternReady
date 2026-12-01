@@ -12,6 +12,9 @@ from knowledge.loader import KnowledgeBase
 Answers = dict[str, Any]
 ROLE_QUESTION = "C1"
 
+# Multi-select options that cannot be combined with any other option.
+EXCLUSIVE_OPTIONS = frozenset({"unknown", "none"})
+
 
 class InvalidAnswer(ValueError):
     """Raised when an answer payload does not match the question definitions."""
@@ -34,6 +37,18 @@ def validate_answers(kb: KnowledgeBase, answers: Answers) -> None:
         invalid = [item for item in _selected(value) if item not in valid]
         if invalid or (question["type"] == "multi" and not value):
             raise InvalidAnswer(f"Invalid option for {question_id}: {value!r}")
+        if question["type"] == "multi":
+            _validate_multi(question_id, list(value))
+
+
+def _validate_multi(question_id: str, selected: list[str]) -> None:
+    if len(selected) != len(set(selected)):
+        raise InvalidAnswer(f"{question_id} contains a repeated option")
+    exclusive = EXCLUSIVE_OPTIONS.intersection(selected)
+    if exclusive and len(selected) > 1:
+        raise InvalidAnswer(
+            f"{question_id}: '{next(iter(exclusive))}' cannot be combined with other options"
+        )
 
 
 def applies(kb: KnowledgeBase, question_id: str, answers: Answers) -> bool:
