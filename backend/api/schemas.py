@@ -86,6 +86,7 @@ class PlanItemOut(BaseModel):
     importance: float
     confidence: float
     confidence_label: str
+    confidence_status: Literal["strong", "suspected", "insufficient"]
     boost: float
     addresses: list[str]
     scheduled: bool

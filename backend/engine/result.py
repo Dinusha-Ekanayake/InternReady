@@ -129,6 +129,7 @@ def _plan_entry(
         "importance": item.importance,
         "confidence": item.confidence,
         "confidence_label": label(item.confidence),
+        "confidence_status": status(item.confidence),
         "boost": item.boost,
         "addresses": [kb.gaps[g]["title"] for g in record.gaps],
         "scheduled": scheduled,
