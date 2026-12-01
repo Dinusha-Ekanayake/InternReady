@@ -1,0 +1,108 @@
+{
+  "activities": {
+    "revise_oop": {
+      "title": "Revise OOP principles with examples",
+      "description": "Revise inheritance, polymorphism (overriding vs overloading), encapsulation and abstraction, each with a short code example.",
+      "area": "fundamentals",
+      "est_hours": 2,
+      "addresses": ["se_oop"],
+      "prerequisite_of": []
+    },
+    "revise_data_structures": {
+      "title": "Revise core data structures and complexities",
+      "description": "Revise arrays, linked lists, stacks, queues, hash maps and sets with the time complexity of their main operations.",
+      "area": "fundamentals",
+      "est_hours": 3,
+      "addresses": ["se_data_structures"],
+      "prerequisite_of": ["daily_coding_practice"]
+    },
+    "daily_coding_practice": {
+      "title": "Daily easy coding problems",
+      "description": "Solve one or two easy array and string problems per day (about an hour a day) and say the time complexity out loud.",
+      "area": "coding",
+      "est_hours": 3,
+      "addresses": ["coding_practice"],
+      "prerequisite_of": []
+    },
+    "revise_ml_evaluation": {
+      "title": "Revise data splitting, leakage and evaluation",
+      "description": "Revise train/validation/test splits, data leakage (e.g. scaling before splitting) and how to evaluate a classifier on unseen data.",
+      "area": "fundamentals",
+      "est_hours": 3,
+      "addresses": ["ml_evaluation"],
+      "prerequisite_of": ["review_own_project_evaluation", "project_walkthrough"]
+    },
+    "revise_overfitting": {
+      "title": "Revise overfitting and regularisation",
+      "description": "Revise how to recognise overfitting from train/test results and learning curves, and the usual remedies.",
+      "area": "fundamentals",
+      "est_hours": 2,
+      "addresses": ["ml_overfitting"],
+      "prerequisite_of": []
+    },
+    "revise_metrics": {
+      "title": "Revise metrics for imbalanced data",
+      "description": "Revise why accuracy misleads on imbalanced data, and precision, recall, F1 and the confusion matrix.",
+      "area": "fundamentals",
+      "est_hours": 1.5,
+      "addresses": ["ml_metrics"],
+      "prerequisite_of": []
+    },
+    "project_walkthrough": {
+      "title": "Prepare a 2-minute project walkthrough",
+      "description": "Prepare a short walkthrough covering the problem, your personal contribution, the key design decisions, the result and the limitations.",
+      "area": "project",
+      "est_hours": 2,
+      "addresses": ["project_explanation", "project_ownership"],
+      "prerequisite_of": []
+    },
+    "review_own_project_evaluation": {
+      "title": "Review your own project's evaluation choices",
+      "description": "Go through how your project split its data, which metrics it used and why, and whether leakage was possible. Be ready to defend each choice.",
+      "area": "project",
+      "est_hours": 1.5,
+      "addresses": [],
+      "prerequisite_of": []
+    },
+    "star_stories": {
+      "title": "Prepare five STAR stories",
+      "description": "Write five short Situation-Task-Action-Result stories (teamwork, a challenge, a mistake, leadership, a deadline) and rehearse them.",
+      "area": "behavioural",
+      "est_hours": 2,
+      "addresses": ["behavioural_prep"],
+      "prerequisite_of": []
+    },
+    "mock_interview": {
+      "title": "Do a mock interview with a peer",
+      "description": "Do one or two timed mock interviews with a friend or senior, then ask for specific feedback on clarity and structure.",
+      "area": "behavioural",
+      "est_hours": 2,
+      "addresses": ["communication"],
+      "prerequisite_of": []
+    },
+    "build_small_project": {
+      "title": "Build a small relevant project",
+      "description": "Build and publish a small project for this role (a few features, a README, and tests) so that you have something real to discuss.",
+      "area": "project",
+      "est_hours": 15,
+      "addresses": ["no_relevant_project"],
+      "prerequisite_of": ["project_walkthrough"]
+    },
+    "pick_coursework_project": {
+      "title": "Pick your best coursework project to present",
+      "description": "Choose the coursework, lab or assignment you understand best and prepare to present it as your project.",
+      "area": "project",
+      "est_hours": 1.5,
+      "addresses": [],
+      "prerequisite_of": ["project_walkthrough"]
+    },
+    "light_revision": {
+      "title": "Light revision and rehearsal",
+      "description": "No major gaps were found. Skim your notes, rehearse three common questions for your role, and get a good night's sleep.",
+      "area": "behavioural",
+      "est_hours": 2,
+      "addresses": [],
+      "prerequisite_of": []
+    }
+  }
+}

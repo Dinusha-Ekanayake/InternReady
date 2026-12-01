@@ -1,0 +1,918 @@
+{
+  "topics": {
+    "oop": {
+      "gap": "se_oop",
+      "area": "fundamentals",
+      "role": "se",
+      "title": "OOP fundamentals"
+    },
+    "ds": {
+      "gap": "se_data_structures",
+      "area": "fundamentals",
+      "role": "se",
+      "title": "Data structures"
+    },
+    "complexity": {
+      "gap": "coding_practice",
+      "area": "coding",
+      "role": "se",
+      "title": "Algorithm complexity"
+    },
+    "evaluation": {
+      "gap": "ml_evaluation",
+      "area": "fundamentals",
+      "role": "aiml",
+      "title": "Model evaluation"
+    },
+    "overfitting": {
+      "gap": "ml_overfitting",
+      "area": "fundamentals",
+      "role": "aiml",
+      "title": "Overfitting"
+    },
+    "metrics": {
+      "gap": "ml_metrics",
+      "area": "fundamentals",
+      "role": "aiml",
+      "title": "Metrics for imbalanced data"
+    },
+    "star": {
+      "gap": "behavioural_prep",
+      "area": "behavioural",
+      "role": null,
+      "title": "Structured behavioural answers (STAR)"
+    }
+  },
+  "questions": [
+    {
+      "id": "C1",
+      "stage": "context",
+      "kind": "context",
+      "type": "single",
+      "role": null,
+      "requires": null,
+      "evidence_cf": 1.0,
+      "text": "Which internship role are you preparing for?",
+      "why_asking": "The role decides which topics matter most and which diagnostic questions are relevant.",
+      "options": [
+        {
+          "id": "se",
+          "label": "Software Engineering"
+        },
+        {
+          "id": "aiml",
+          "label": "AI / Machine Learning"
+        }
+      ]
+    },
+    {
+      "id": "C2",
+      "stage": "context",
+      "kind": "context",
+      "type": "multi",
+      "role": null,
+      "requires": null,
+      "evidence_cf": 1.0,
+      "text": "Which parts of the interview do you already know about? (select all that apply)",
+      "why_asking": "Knowing the interview format tells the system which preparation areas to emphasise. If it is unknown, the system gives alternative plans.",
+      "options": [
+        {
+          "id": "coding",
+          "label": "Coding test"
+        },
+        {
+          "id": "technical",
+          "label": "Technical Q&A"
+        },
+        {
+          "id": "project",
+          "label": "Project discussion"
+        },
+        {
+          "id": "hr",
+          "label": "HR / behavioural round"
+        },
+        {
+          "id": "unknown",
+          "label": "I don't know the format yet"
+        }
+      ]
+    },
+    {
+      "id": "C3",
+      "stage": "context",
+      "kind": "context",
+      "type": "single",
+      "role": null,
+      "requires": null,
+      "evidence_cf": 1.0,
+      "text": "How many days are left until the interview?",
+      "why_asking": "The time left decides what is realistic to prepare, for example whether starting a new project makes sense.",
+      "options": [
+        {
+          "id": "d1_2",
+          "label": "1–2 days",
+          "planning_value": 2,
+          "time_status": "short"
+        },
+        {
+          "id": "d3_7",
+          "label": "3–7 days",
+          "planning_value": 5,
+          "time_status": "short"
+        },
+        {
+          "id": "d8_14",
+          "label": "8–14 days",
+          "planning_value": 11,
+          "time_status": "medium"
+        },
+        {
+          "id": "d15_plus",
+          "label": "15+ days",
+          "planning_value": 15,
+          "time_status": "long"
+        }
+      ]
+    },
+    {
+      "id": "C4",
+      "stage": "context",
+      "kind": "context",
+      "type": "single",
+      "role": null,
+      "requires": null,
+      "evidence_cf": 1.0,
+      "text": "How many hours per day can you spend preparing?",
+      "why_asking": "Days multiplied by hours per day gives the total preparation budget the plan must fit into.",
+      "options": [
+        {
+          "id": "h_lt1",
+          "label": "Less than 1 hour",
+          "planning_value": 0.5
+        },
+        {
+          "id": "h1_2",
+          "label": "1–2 hours",
+          "planning_value": 1.5
+        },
+        {
+          "id": "h3_4",
+          "label": "3–4 hours",
+          "planning_value": 3.5
+        },
+        {
+          "id": "h5_plus",
+          "label": "5+ hours",
+          "planning_value": 5
+        }
+      ]
+    },
+    {
+      "id": "E1",
+      "stage": "evidence",
+      "kind": "evidence",
+      "type": "single",
+      "role": null,
+      "requires": null,
+      "evidence_cf": 1.0,
+      "text": "How much coding practice have you done in the last month?",
+      "why_asking": "Tests the hypothesis: possible gap in coding / problem-solving practice.",
+      "options": [
+        {
+          "id": "none",
+          "label": "None"
+        },
+        {
+          "id": "occasional",
+          "label": "Occasional (fewer than 10 problems)"
+        },
+        {
+          "id": "regular",
+          "label": "Regular (10+ problems)"
+        },
+        {
+          "id": "skip",
+          "label": "Skip / not sure"
+        }
+      ]
+    },
+    {
+      "id": "E1b",
+      "stage": "evidence",
+      "kind": "evidence",
+      "type": "single",
+      "role": null,
+      "requires": {
+        "qid": "E1",
+        "value": "skip"
+      },
+      "evidence_cf": 1.0,
+      "follow_up": true,
+      "text": "Roughly how many coding problems (LeetCode, HackerRank, class exercises) have you solved in the last month?",
+      "why_asking": "You skipped the coding practice question, so the system asks it again in a more concrete way before assuming a value.",
+      "maps_to": {
+        "E1": {
+          "zero": "none",
+          "few": "occasional",
+          "many": "regular"
+        }
+      },
+      "options": [
+        {
+          "id": "zero",
+          "label": "None (0)"
+        },
+        {
+          "id": "few",
+          "label": "A few (1–9)"
+        },
+        {
+          "id": "many",
+          "label": "10 or more"
+        },
+        {
+          "id": "skip",
+          "label": "Skip / not sure"
+        }
+      ]
+    },
+    {
+      "id": "E2",
+      "stage": "evidence",
+      "kind": "evidence",
+      "type": "single",
+      "role": null,
+      "requires": null,
+      "evidence_cf": 1.0,
+      "text": "Do you have a project relevant to this role that you can demonstrate?",
+      "why_asking": "Interviewers almost always probe a candidate's own project. Tests the hypothesis: no relevant project.",
+      "options": [
+        {
+          "id": "yes",
+          "label": "Yes"
+        },
+        {
+          "id": "no",
+          "label": "No"
+        }
+      ]
+    },
+    {
+      "id": "E3",
+      "stage": "evidence",
+      "kind": "evidence",
+      "type": "single",
+      "role": null,
+      "requires": {
+        "qid": "E2",
+        "value": "yes"
+      },
+      "evidence_cf": 1.0,
+      "text": "What was your contribution to that project?",
+      "why_asking": "Tests the hypothesis: unclear personal ownership of the project, which interviewers probe.",
+      "options": [
+        {
+          "id": "core",
+          "label": "I built the core parts"
+        },
+        {
+          "id": "some",
+          "label": "I built some parts"
+        },
+        {
+          "id": "docs_testing",
+          "label": "Mainly documentation / testing"
+        },
+        {
+          "id": "skip",
+          "label": "Skip / not sure"
+        }
+      ]
+    },
+    {
+      "id": "E4",
+      "stage": "evidence",
+      "kind": "evidence",
+      "type": "single",
+      "role": null,
+      "requires": {
+        "qid": "E2",
+        "value": "yes"
+      },
+      "evidence_cf": 0.6,
+      "self_rating": true,
+      "text": "Can you explain the design decisions and limitations of that project?",
+      "why_asking": "Tests the hypothesis: difficulty explaining the project. This is a self-rating, so the system treats it as weaker evidence.",
+      "options": [
+        {
+          "id": "confident",
+          "label": "Yes, confidently"
+        },
+        {
+          "id": "partly",
+          "label": "Partly"
+        },
+        {
+          "id": "no",
+          "label": "No"
+        },
+        {
+          "id": "skip",
+          "label": "Skip / not sure"
+        }
+      ]
+    },
+    {
+      "id": "E5",
+      "stage": "evidence",
+      "kind": "evidence",
+      "type": "multi",
+      "role": null,
+      "requires": null,
+      "evidence_cf": 1.0,
+      "text": "Did you get specific feedback from a previous interview? (select all that apply)",
+      "why_asking": "Specific past feedback is stronger evidence of a gap than a self-rating.",
+      "options": [
+        {
+          "id": "none",
+          "label": "None / this is my first interview"
+        },
+        {
+          "id": "coding",
+          "label": "Coding"
+        },
+        {
+          "id": "project",
+          "label": "Explaining my project"
+        },
+        {
+          "id": "communication",
+          "label": "Communication"
+        }
+      ]
+    },
+    {
+      "id": "E6",
+      "stage": "evidence",
+      "kind": "evidence",
+      "type": "single",
+      "role": null,
+      "requires": null,
+      "evidence_cf": 0.6,
+      "self_rating": true,
+      "text": "How confident are you communicating in interviews?",
+      "why_asking": "Tests the hypothesis: communication gap. This is a self-rating, so the system treats it as weaker evidence.",
+      "options": [
+        {
+          "id": "low",
+          "label": "Low"
+        },
+        {
+          "id": "medium",
+          "label": "Medium"
+        },
+        {
+          "id": "high",
+          "label": "High"
+        },
+        {
+          "id": "skip",
+          "label": "Skip / not sure"
+        }
+      ]
+    },
+    {
+      "id": "E7",
+      "stage": "evidence",
+      "kind": "evidence",
+      "type": "single",
+      "role": null,
+      "requires": null,
+      "evidence_cf": 1.0,
+      "text": "Have you prepared answers to common behavioural questions (e.g. 'tell me about a challenge')?",
+      "why_asking": "Tests the hypothesis: behavioural preparation gap.",
+      "options": [
+        {
+          "id": "yes",
+          "label": "Yes"
+        },
+        {
+          "id": "no",
+          "label": "No"
+        }
+      ]
+    },
+    {
+      "id": "SE_OOP_1",
+      "stage": "diagnostic",
+      "kind": "mcq",
+      "type": "single",
+      "role": "se",
+      "requires": null,
+      "evidence_cf": 1.0,
+      "topic": "oop",
+      "step": "base",
+      "text": "Which OOP concept lets a subclass provide its own version of a method defined in its parent class?",
+      "why_asking": "Tests the hypothesis: gap in OOP fundamentals.",
+      "options": [
+        {
+          "id": "a",
+          "label": "Abstraction"
+        },
+        {
+          "id": "b",
+          "label": "Method overriding"
+        },
+        {
+          "id": "c",
+          "label": "Method overloading"
+        },
+        {
+          "id": "d",
+          "label": "Encapsulation"
+        },
+        {
+          "id": "unsure",
+          "label": "Not sure"
+        }
+      ],
+      "correct": "b"
+    },
+    {
+      "id": "SE_OOP_2",
+      "stage": "diagnostic",
+      "kind": "mcq",
+      "type": "single",
+      "role": "se",
+      "requires": null,
+      "evidence_cf": 1.0,
+      "topic": "oop",
+      "step": "followup",
+      "text": "A Shape class has area(). Circle and Square each define their own area(), and code calls shape.area() on a list of mixed shapes. Which principle makes the correct version run?",
+      "why_asking": "Your previous OOP answer was incorrect, so a possible OOP gap is suspected. This second question checks it with different evidence.",
+      "options": [
+        {
+          "id": "a",
+          "label": "Method overloading"
+        },
+        {
+          "id": "b",
+          "label": "Data hiding"
+        },
+        {
+          "id": "c",
+          "label": "Polymorphism"
+        },
+        {
+          "id": "d",
+          "label": "Encapsulation"
+        },
+        {
+          "id": "unsure",
+          "label": "Not sure"
+        }
+      ],
+      "correct": "c",
+      "follow_up": true
+    },
+    {
+      "id": "SE_DS_1",
+      "stage": "diagnostic",
+      "kind": "mcq",
+      "type": "single",
+      "role": "se",
+      "requires": null,
+      "evidence_cf": 1.0,
+      "topic": "ds",
+      "step": "base",
+      "text": "What is the average time complexity of looking up a key in a hash map?",
+      "why_asking": "Tests the hypothesis: gap in data-structure fundamentals.",
+      "options": [
+        {
+          "id": "a",
+          "label": "O(log n)"
+        },
+        {
+          "id": "b",
+          "label": "O(n log n)"
+        },
+        {
+          "id": "c",
+          "label": "O(1)"
+        },
+        {
+          "id": "d",
+          "label": "O(n)"
+        },
+        {
+          "id": "unsure",
+          "label": "Not sure"
+        }
+      ],
+      "correct": "c"
+    },
+    {
+      "id": "SE_DS_2",
+      "stage": "diagnostic",
+      "kind": "mcq",
+      "type": "single",
+      "role": "se",
+      "requires": null,
+      "evidence_cf": 1.0,
+      "topic": "ds",
+      "step": "followup",
+      "text": "You must repeatedly check whether a value has been seen before in a stream of one million values. Which data structure fits best?",
+      "why_asking": "Your previous data-structure answer was incorrect, so a possible gap is suspected. This second question checks it.",
+      "options": [
+        {
+          "id": "a",
+          "label": "An array scanned linearly each time"
+        },
+        {
+          "id": "b",
+          "label": "A linked list"
+        },
+        {
+          "id": "c",
+          "label": "A stack"
+        },
+        {
+          "id": "d",
+          "label": "A hash set"
+        },
+        {
+          "id": "unsure",
+          "label": "Not sure"
+        }
+      ],
+      "correct": "d",
+      "follow_up": true
+    },
+    {
+      "id": "SE_CX_1",
+      "stage": "diagnostic",
+      "kind": "mcq",
+      "type": "single",
+      "role": "se",
+      "requires": null,
+      "evidence_cf": 1.0,
+      "topic": "complexity",
+      "step": "base",
+      "text": "What is the time complexity of two nested loops that each run over n items?",
+      "why_asking": "Tests the hypothesis: weak grasp of algorithm complexity, which affects coding rounds.",
+      "options": [
+        {
+          "id": "a",
+          "label": "O(2n)"
+        },
+        {
+          "id": "b",
+          "label": "O(n log n)"
+        },
+        {
+          "id": "c",
+          "label": "O(n²)"
+        },
+        {
+          "id": "d",
+          "label": "O(n)"
+        },
+        {
+          "id": "unsure",
+          "label": "Not sure"
+        }
+      ],
+      "correct": "c"
+    },
+    {
+      "id": "SE_CX_2",
+      "stage": "diagnostic",
+      "kind": "mcq",
+      "type": "single",
+      "role": "se",
+      "requires": null,
+      "evidence_cf": 1.0,
+      "topic": "complexity",
+      "step": "followup",
+      "text": "What is the time complexity of binary search on a sorted array of n items?",
+      "why_asking": "Your previous complexity answer was incorrect, so a possible gap is suspected. This second question checks it.",
+      "options": [
+        {
+          "id": "a",
+          "label": "O(n)"
+        },
+        {
+          "id": "b",
+          "label": "O(1)"
+        },
+        {
+          "id": "c",
+          "label": "O(n log n)"
+        },
+        {
+          "id": "d",
+          "label": "O(log n)"
+        },
+        {
+          "id": "unsure",
+          "label": "Not sure"
+        }
+      ],
+      "correct": "d",
+      "follow_up": true
+    },
+    {
+      "id": "ML_EVAL_1",
+      "stage": "diagnostic",
+      "kind": "mcq",
+      "type": "single",
+      "role": "aiml",
+      "requires": null,
+      "evidence_cf": 1.0,
+      "topic": "evaluation",
+      "step": "base",
+      "text": "Why must the test set stay unseen while you train and tune a model?",
+      "why_asking": "Tests the hypothesis: confusion about model evaluation (training versus unseen data).",
+      "options": [
+        {
+          "id": "a",
+          "label": "So the test score honestly estimates performance on new data"
+        },
+        {
+          "id": "b",
+          "label": "Because the test set is smaller"
+        },
+        {
+          "id": "c",
+          "label": "To make training faster"
+        },
+        {
+          "id": "d",
+          "label": "To increase training accuracy"
+        },
+        {
+          "id": "unsure",
+          "label": "Not sure"
+        }
+      ],
+      "correct": "a"
+    },
+    {
+      "id": "ML_EVAL_2",
+      "stage": "diagnostic",
+      "kind": "mcq",
+      "type": "single",
+      "role": "aiml",
+      "requires": null,
+      "evidence_cf": 1.0,
+      "topic": "evaluation",
+      "step": "followup",
+      "text": "You standardised the features using the mean and standard deviation of the WHOLE dataset before splitting into train and test sets. What is the problem?",
+      "why_asking": "Your previous evaluation answer was incorrect, so a possible evaluation gap is suspected. This second question checks it.",
+      "options": [
+        {
+          "id": "a",
+          "label": "Training will be slower"
+        },
+        {
+          "id": "b",
+          "label": "Data leakage: information from the test set influenced training"
+        },
+        {
+          "id": "c",
+          "label": "There is no problem; scaling is always done on all the data"
+        },
+        {
+          "id": "d",
+          "label": "The model will underfit"
+        },
+        {
+          "id": "unsure",
+          "label": "Not sure"
+        }
+      ],
+      "correct": "b",
+      "follow_up": true
+    },
+    {
+      "id": "ML_OVER_1",
+      "stage": "diagnostic",
+      "kind": "mcq",
+      "type": "single",
+      "role": "aiml",
+      "requires": null,
+      "evidence_cf": 1.0,
+      "topic": "overfitting",
+      "step": "base",
+      "text": "A model has 99% training accuracy but 70% test accuracy. What does this most likely indicate?",
+      "why_asking": "Tests the hypothesis: gap in recognising overfitting.",
+      "options": [
+        {
+          "id": "a",
+          "label": "Overfitting"
+        },
+        {
+          "id": "b",
+          "label": "Underfitting"
+        },
+        {
+          "id": "c",
+          "label": "A perfect model"
+        },
+        {
+          "id": "d",
+          "label": "A bug in the accuracy metric"
+        },
+        {
+          "id": "unsure",
+          "label": "Not sure"
+        }
+      ],
+      "correct": "a"
+    },
+    {
+      "id": "ML_OVER_2",
+      "stage": "diagnostic",
+      "kind": "mcq",
+      "type": "single",
+      "role": "aiml",
+      "requires": null,
+      "evidence_cf": 1.0,
+      "topic": "overfitting",
+      "step": "followup",
+      "text": "Which of these is a common way to reduce overfitting?",
+      "why_asking": "Your previous overfitting answer was incorrect, so a possible gap is suspected. This second question checks it.",
+      "options": [
+        {
+          "id": "a",
+          "label": "Use a more complex model"
+        },
+        {
+          "id": "b",
+          "label": "Add regularisation or collect more training data"
+        },
+        {
+          "id": "c",
+          "label": "Train for many more epochs"
+        },
+        {
+          "id": "d",
+          "label": "Remove the validation set"
+        },
+        {
+          "id": "unsure",
+          "label": "Not sure"
+        }
+      ],
+      "correct": "b",
+      "follow_up": true
+    },
+    {
+      "id": "ML_MET_1",
+      "stage": "diagnostic",
+      "kind": "mcq",
+      "type": "single",
+      "role": "aiml",
+      "requires": null,
+      "evidence_cf": 1.0,
+      "topic": "metrics",
+      "step": "base",
+      "text": "A fraud dataset has 1% fraud cases. A model that predicts 'not fraud' for everything gets 99% accuracy. What does this show?",
+      "why_asking": "Tests the hypothesis: gap in choosing metrics for imbalanced data.",
+      "options": [
+        {
+          "id": "a",
+          "label": "The dataset is too small"
+        },
+        {
+          "id": "b",
+          "label": "Precision is 99%"
+        },
+        {
+          "id": "c",
+          "label": "Accuracy can be misleading on imbalanced data"
+        },
+        {
+          "id": "d",
+          "label": "The model is excellent"
+        },
+        {
+          "id": "unsure",
+          "label": "Not sure"
+        }
+      ],
+      "correct": "c"
+    },
+    {
+      "id": "ML_MET_2",
+      "stage": "diagnostic",
+      "kind": "mcq",
+      "type": "single",
+      "role": "aiml",
+      "requires": null,
+      "evidence_cf": 1.0,
+      "topic": "metrics",
+      "step": "followup",
+      "text": "For that fraud problem, which pair of metrics gives a more useful picture?",
+      "why_asking": "Your previous metrics answer was incorrect, so a possible gap is suspected. This second question checks it.",
+      "options": [
+        {
+          "id": "a",
+          "label": "Accuracy and training time"
+        },
+        {
+          "id": "b",
+          "label": "Mean squared error and R²"
+        },
+        {
+          "id": "c",
+          "label": "Number of epochs and learning rate"
+        },
+        {
+          "id": "d",
+          "label": "Precision and recall"
+        },
+        {
+          "id": "unsure",
+          "label": "Not sure"
+        }
+      ],
+      "correct": "d",
+      "follow_up": true
+    },
+    {
+      "id": "BEH_STAR_1",
+      "stage": "diagnostic",
+      "kind": "mcq",
+      "type": "single",
+      "role": null,
+      "requires": null,
+      "evidence_cf": 1.0,
+      "topic": "star",
+      "step": "base",
+      "text": "Which structure best suits answering 'Tell me about a challenge you faced in a team project'?",
+      "why_asking": "Tests the hypothesis: gap in structuring behavioural answers.",
+      "options": [
+        {
+          "id": "a",
+          "label": "Situation, Task, Action, Result (STAR)"
+        },
+        {
+          "id": "b",
+          "label": "A list of all the technologies you used"
+        },
+        {
+          "id": "c",
+          "label": "A general opinion about teamwork"
+        },
+        {
+          "id": "d",
+          "label": "Only the final outcome"
+        },
+        {
+          "id": "unsure",
+          "label": "Not sure"
+        }
+      ],
+      "correct": "a"
+    },
+    {
+      "id": "BEH_STAR_2",
+      "stage": "diagnostic",
+      "kind": "mcq",
+      "type": "single",
+      "role": null,
+      "requires": null,
+      "evidence_cf": 1.0,
+      "topic": "star",
+      "step": "followup",
+      "text": "In a STAR answer, which part deserves the most time?",
+      "why_asking": "Your previous STAR answer was incorrect, so a possible behavioural gap is suspected. This second question checks it.",
+      "options": [
+        {
+          "id": "a",
+          "label": "Re-explaining the context"
+        },
+        {
+          "id": "b",
+          "label": "Action: what YOU did"
+        },
+        {
+          "id": "c",
+          "label": "Situation"
+        },
+        {
+          "id": "d",
+          "label": "Task"
+        },
+        {
+          "id": "unsure",
+          "label": "Not sure"
+        }
+      ],
+      "correct": "b",
+      "follow_up": true
+    }
+  ]
+}

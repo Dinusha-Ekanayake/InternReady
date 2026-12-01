@@ -1,0 +1,375 @@
+{
+  "rules": [
+    {
+      "id": "CTX-01",
+      "module": "KB-1 Context",
+      "salience": 100,
+      "cf": null,
+      "evidence": [
+        "C3",
+        "C4"
+      ],
+      "plain_english": "IF the days left and hours per day are known THEN derive the time status (short: up to 7 days, medium: 8–14 days, long: 15+ days) and the total preparation budget.",
+      "source": "Draft – pending expert review",
+      "review_status": "draft"
+    },
+    {
+      "id": "CTX-02",
+      "module": "KB-1 Context",
+      "salience": 100,
+      "cf": null,
+      "evidence": [
+        "C2"
+      ],
+      "plain_english": "IF the interview format is unknown THEN treat every preparation area as possibly relevant (format relevance 0.7) and remember that the format is unknown.",
+      "source": "Draft – pending expert review",
+      "review_status": "draft"
+    },
+    {
+      "id": "CTX-03",
+      "module": "KB-1 Context",
+      "salience": 100,
+      "cf": null,
+      "evidence": [
+        "C2"
+      ],
+      "plain_english": "IF the interview format is known THEN areas covered by a known round get format relevance 1.0 and the other areas get 0.5.",
+      "source": "Draft – pending expert review",
+      "review_status": "draft"
+    },
+    {
+      "id": "CTX-04",
+      "module": "KB-1 Context",
+      "salience": 100,
+      "cf": null,
+      "evidence": [
+        "C1"
+      ],
+      "plain_english": "IF the target role is known THEN look up how relevant each preparation area is for that role.",
+      "source": "Draft – pending expert review",
+      "review_status": "draft"
+    },
+    {
+      "id": "D-01",
+      "module": "KB-2 Diagnostic",
+      "salience": 90,
+      "cf": null,
+      "evidence": [
+        "<topic> base answer"
+      ],
+      "plain_english": "IF a diagnostic question was answered incorrectly AND its follow-up has not been answered THEN ask the follow-up question to differentiate a real gap from a slip (cover-and-differentiate).",
+      "source": "Draft – pending expert review",
+      "review_status": "draft"
+    },
+    {
+      "id": "D-02",
+      "module": "KB-2 Diagnostic",
+      "salience": 80,
+      "cf": 0.85,
+      "evidence": [
+        "<topic> base answer",
+        "<topic> follow-up answer"
+      ],
+      "plain_english": "IF both the base question and its follow-up on the same topic were answered incorrectly THEN there is strong evidence of a gap in that topic.",
+      "source": "Draft – pending expert review",
+      "review_status": "draft"
+    },
+    {
+      "id": "D-03",
+      "module": "KB-2 Diagnostic",
+      "salience": 70,
+      "cf": 0.5,
+      "evidence": [
+        "<topic> base answer"
+      ],
+      "plain_english": "IF the base question on a topic was answered incorrectly AND the follow-up was not answered correctly THEN a gap in that topic is suspected.",
+      "source": "Draft – pending expert review",
+      "review_status": "draft"
+    },
+    {
+      "id": "D-04",
+      "module": "KB-2 Diagnostic",
+      "salience": 70,
+      "cf": 0.4,
+      "evidence": [
+        "<topic> base answer",
+        "<topic> follow-up answer"
+      ],
+      "plain_english": "IF the base question was answered incorrectly BUT the follow-up was answered correctly THEN the evidence is mixed: a gap is only weakly suspected.",
+      "source": "Draft – pending expert review",
+      "review_status": "draft"
+    },
+    {
+      "id": "D-05",
+      "module": "KB-2 Diagnostic",
+      "salience": 70,
+      "cf": 0.6,
+      "evidence": [
+        "E1"
+      ],
+      "plain_english": "IF coding practice in the last month was none or occasional THEN there is moderate evidence of a coding-practice gap.",
+      "source": "Draft – pending expert review",
+      "review_status": "draft"
+    },
+    {
+      "id": "D-06",
+      "module": "KB-2 Diagnostic",
+      "salience": 70,
+      "cf": 0.9,
+      "evidence": [
+        "E2"
+      ],
+      "plain_english": "IF the student has no relevant project to demonstrate THEN there is strong evidence of the 'no relevant project' gap.",
+      "source": "Draft – pending expert review",
+      "review_status": "draft"
+    },
+    {
+      "id": "D-07",
+      "module": "KB-2 Diagnostic",
+      "salience": 70,
+      "cf": 0.7,
+      "evidence": [
+        "E3"
+      ],
+      "plain_english": "IF the student's contribution to the project was mainly documentation or testing THEN personal ownership of the project is unclear.",
+      "source": "Draft – pending expert review",
+      "review_status": "draft"
+    },
+    {
+      "id": "D-08",
+      "module": "KB-2 Diagnostic",
+      "salience": 70,
+      "cf": 0.8,
+      "evidence": [
+        "E4"
+      ],
+      "plain_english": "IF the student can only partly or not explain the project's design decisions THEN there is a project-explanation gap (weakened because this is a self-rating).",
+      "source": "Draft – pending expert review",
+      "review_status": "draft"
+    },
+    {
+      "id": "D-09",
+      "module": "KB-2 Diagnostic",
+      "salience": 70,
+      "cf": 0.6,
+      "evidence": [
+        "E5"
+      ],
+      "plain_english": "IF previous interview feedback mentioned coding THEN there is moderate evidence of a coding-practice gap.",
+      "source": "Draft – pending expert review",
+      "review_status": "draft"
+    },
+    {
+      "id": "D-10",
+      "module": "KB-2 Diagnostic",
+      "salience": 70,
+      "cf": 0.8,
+      "evidence": [
+        "E5"
+      ],
+      "plain_english": "IF previous interview feedback mentioned explaining the project THEN there is evidence of a project-explanation gap.",
+      "source": "Draft – pending expert review",
+      "review_status": "draft"
+    },
+    {
+      "id": "D-11",
+      "module": "KB-2 Diagnostic",
+      "salience": 70,
+      "cf": 0.7,
+      "evidence": [
+        "E5"
+      ],
+      "plain_english": "IF previous interview feedback mentioned communication THEN there is evidence of a communication gap.",
+      "source": "Draft – pending expert review",
+      "review_status": "draft"
+    },
+    {
+      "id": "D-12",
+      "module": "KB-2 Diagnostic",
+      "salience": 70,
+      "cf": 0.7,
+      "evidence": [
+        "E6"
+      ],
+      "plain_english": "IF the student rates their interview communication confidence as low THEN a communication gap is suspected (weakened because this is a self-rating).",
+      "source": "Draft – pending expert review",
+      "review_status": "draft"
+    },
+    {
+      "id": "D-13",
+      "module": "KB-2 Diagnostic",
+      "salience": 70,
+      "cf": 0.7,
+      "evidence": [
+        "E7"
+      ],
+      "plain_english": "IF the student has not prepared answers to common behavioural questions THEN there is a behavioural-preparation gap.",
+      "source": "Draft – pending expert review",
+      "review_status": "draft"
+    },
+    {
+      "id": "MI-01",
+      "module": "KB-3 Missing information",
+      "salience": 90,
+      "cf": null,
+      "evidence": [
+        "E1"
+      ],
+      "plain_english": "ASK: IF the coding-practice question was skipped THEN ask a more concrete follow-up (how many problems solved in the last month).",
+      "source": "Draft – pending expert review",
+      "review_status": "draft"
+    },
+    {
+      "id": "MI-02",
+      "module": "KB-3 Missing information",
+      "salience": 90,
+      "cf": null,
+      "evidence": [
+        "E1",
+        "E1b"
+      ],
+      "plain_english": "RESOLVE: IF the coding-practice question was skipped BUT the follow-up was answered THEN use the follow-up answer as the coding-practice value.",
+      "source": "Draft – pending expert review",
+      "review_status": "draft"
+    },
+    {
+      "id": "MI-03",
+      "module": "KB-3 Missing information",
+      "salience": 60,
+      "cf": 0.5,
+      "evidence": [
+        "E1",
+        "E1b"
+      ],
+      "plain_english": "ASSUME: IF coding practice is still unknown after the follow-up THEN assume 'occasional' with evidence confidence 0.5 and label it as an assumption.",
+      "source": "Draft – pending expert review",
+      "review_status": "draft"
+    },
+    {
+      "id": "MI-04",
+      "module": "KB-3 Missing information",
+      "salience": 60,
+      "cf": null,
+      "evidence": [
+        "E3",
+        "E4",
+        "E6"
+      ],
+      "plain_english": "IGNORE: IF a project-contribution, project-explanation or communication question was skipped THEN do not use the rule that depends on it and list it under 'Not considered'.",
+      "source": "Draft – pending expert review",
+      "review_status": "draft"
+    },
+    {
+      "id": "R-01",
+      "module": "KB-4 Recommendation",
+      "salience": 50,
+      "cf": null,
+      "evidence": [
+        "Gap"
+      ],
+      "plain_english": "IF a gap has at least 'Suspected' confidence (CF 0.4 or more) THEN recommend each preparation activity that addresses that gap.",
+      "source": "Draft – pending expert review",
+      "review_status": "draft"
+    },
+    {
+      "id": "R-02",
+      "module": "KB-4 Recommendation",
+      "salience": 50,
+      "cf": null,
+      "evidence": [
+        "Gap ml_evaluation",
+        "E2"
+      ],
+      "plain_english": "IF an AI/ML student has an evaluation gap AND has a relevant project THEN also recommend reviewing the evaluation choices in their own project (multi-step chain).",
+      "source": "Draft – pending expert review",
+      "review_status": "draft"
+    },
+    {
+      "id": "P-01",
+      "module": "KB-5 Prioritisation",
+      "salience": 40,
+      "cf": null,
+      "evidence": [
+        "Time status"
+      ],
+      "plain_english": "IF time is short AND building a new project is recommended THEN defer it (not enough time to finish and learn from a new project).",
+      "source": "Draft – pending expert review",
+      "review_status": "draft"
+    },
+    {
+      "id": "P-02",
+      "module": "KB-5 Prioritisation",
+      "salience": 40,
+      "cf": null,
+      "evidence": [
+        "Recommendations"
+      ],
+      "plain_english": "IF activity A is a prerequisite of activity B AND both are recommended THEN schedule A before B.",
+      "source": "Draft – pending expert review",
+      "review_status": "draft"
+    },
+    {
+      "id": "P-03",
+      "module": "KB-5 Prioritisation",
+      "salience": 40,
+      "cf": null,
+      "evidence": [
+        "Gap project_*",
+        "C2"
+      ],
+      "plain_english": "IF a project gap exists AND a project discussion is expected or the format is unknown THEN raise the priority of the project walkthrough (interviewers almost always probe the project).",
+      "source": "Draft – pending expert review",
+      "review_status": "draft"
+    },
+    {
+      "id": "P-04",
+      "module": "KB-5 Prioritisation",
+      "salience": 40,
+      "cf": null,
+      "evidence": [
+        "Recommendations"
+      ],
+      "plain_english": "IF no activity was recommended THEN do not invent gaps: recommend only light revision.",
+      "source": "Draft – pending expert review",
+      "review_status": "draft"
+    },
+    {
+      "id": "P-05",
+      "module": "KB-5 Prioritisation",
+      "salience": 40,
+      "cf": null,
+      "evidence": [
+        "Deferred build_small_project"
+      ],
+      "plain_english": "IF building a project was deferred for lack of time THEN recommend presenting the best coursework project instead and preparing a walkthrough of it.",
+      "source": "Draft – pending expert review",
+      "review_status": "draft"
+    },
+    {
+      "id": "ALT-01",
+      "module": "KB-6 Alternatives",
+      "salience": 30,
+      "cf": null,
+      "evidence": [
+        "C1",
+        "C2"
+      ],
+      "plain_english": "IF an SE student does not know the interview format THEN offer Plan B: if a coding round is confirmed, shift about 40% of the hours to coding practice.",
+      "source": "Draft – pending expert review",
+      "review_status": "draft"
+    },
+    {
+      "id": "ALT-02",
+      "module": "KB-6 Alternatives",
+      "salience": 30,
+      "cf": null,
+      "evidence": [
+        "C1",
+        "C2"
+      ],
+      "plain_english": "IF an AI/ML student does not know the interview format THEN offer Plan B for a confirmed technical Q&A round or a confirmed project-only discussion.",
+      "source": "Draft – pending expert review",
+      "review_status": "draft"
+    }
+  ]
+}

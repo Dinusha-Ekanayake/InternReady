@@ -1,0 +1,104 @@
+{
+  "areas": {
+    "fundamentals": {"title": "Technical fundamentals"},
+    "coding": {"title": "Coding / problem solving"},
+    "project": {"title": "Project explanation"},
+    "behavioural": {"title": "Behavioural communication"}
+  },
+  "gaps": {
+    "se_oop": {
+      "title": "OOP fundamentals",
+      "area": "fundamentals",
+      "practice_questions": [
+        "What is the difference between method overriding and method overloading? Give an example.",
+        "Explain polymorphism using a class hierarchy from one of your own projects.",
+        "When would you choose composition over inheritance?"
+      ]
+    },
+    "se_data_structures": {
+      "title": "Data structures",
+      "area": "fundamentals",
+      "practice_questions": [
+        "How does a hash map handle collisions?",
+        "When would you use a stack instead of a queue? Give a real example.",
+        "What are the trade-offs between an array and a linked list?"
+      ]
+    },
+    "coding_practice": {
+      "title": "Coding and problem-solving practice",
+      "area": "coding",
+      "practice_questions": [
+        "Reverse a string and check whether it is a palindrome. State the time complexity.",
+        "Find two numbers in an array that add up to a target value.",
+        "Explain the time complexity of your solution out loud as you write it."
+      ]
+    },
+    "ml_evaluation": {
+      "title": "Model evaluation (train/test split and leakage)",
+      "area": "fundamentals",
+      "practice_questions": [
+        "Why do we split data into training, validation and test sets?",
+        "What is data leakage? Give an example of how it can happen in preprocessing.",
+        "How did you evaluate the model in your own project, and why that way?"
+      ]
+    },
+    "ml_overfitting": {
+      "title": "Overfitting and regularisation",
+      "area": "fundamentals",
+      "practice_questions": [
+        "How can you tell from learning curves that a model is overfitting?",
+        "Name three ways to reduce overfitting and when each applies."
+      ]
+    },
+    "ml_metrics": {
+      "title": "Metrics for imbalanced data",
+      "area": "fundamentals",
+      "practice_questions": [
+        "Why is accuracy misleading on an imbalanced dataset?",
+        "Explain precision, recall and F1 using a fraud-detection example."
+      ]
+    },
+    "project_ownership": {
+      "title": "Unclear personal contribution to the project",
+      "area": "project",
+      "practice_questions": [
+        "Which parts of the project did you personally build? Be specific.",
+        "What was the hardest problem you solved yourself, and how?"
+      ]
+    },
+    "project_explanation": {
+      "title": "Explaining the project and its decisions",
+      "area": "project",
+      "practice_questions": [
+        "Give a two-minute overview of your project: problem, approach, your role, result.",
+        "Why did you choose that approach over the alternatives?",
+        "What are the limitations of your project, and what would you improve?"
+      ]
+    },
+    "no_relevant_project": {
+      "title": "No relevant project to discuss",
+      "area": "project",
+      "practice_questions": [
+        "Which coursework or lab project could you present as your best work?",
+        "What did you learn from it that is relevant to this role?"
+      ]
+    },
+    "behavioural_prep": {
+      "title": "Behavioural answers not prepared",
+      "area": "behavioural",
+      "practice_questions": [
+        "Tell me about a challenge you faced in a team project (use STAR).",
+        "Tell me about a time you made a mistake and what you did about it.",
+        "Why do you want this internship?"
+      ]
+    },
+    "communication": {
+      "title": "Communication in interviews",
+      "area": "behavioural",
+      "practice_questions": [
+        "Introduce yourself in 60 seconds.",
+        "Explain a technical concept you know well to a non-technical person."
+      ]
+    }
+  }
+}

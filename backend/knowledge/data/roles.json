@@ -1,0 +1,19 @@
+{
+  "roles": {
+    "se": {
+      "title": "Software Engineering",
+      "area_relevance": {"fundamentals": 1.0, "coding": 1.0, "project": 0.8, "behavioural": 0.7}
+    },
+    "aiml": {
+      "title": "AI / Machine Learning",
+      "area_relevance": {"fundamentals": 1.0, "coding": 0.6, "project": 1.0, "behavioural": 0.7}
+    }
+  },
+  "component_area": {
+    "coding": "coding",
+    "technical": "fundamentals",
+    "project": "project",
+    "hr": "behavioural"
+  },
+  "format_relevance": {"included": 1.0, "not_included": 0.5, "unknown": 0.7}
+}
