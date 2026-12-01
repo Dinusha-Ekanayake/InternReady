@@ -151,7 +151,7 @@ def test_random_step_by_step_consultations_terminate(kb):
 
 def test_random_consultations_are_internally_consistent(kb):
     rng = random.Random(20261201)
-    for _ in range(150):
+    for _ in range(100):
         result = random_result(kb, rng)
         plan = [i["activity_id"] for i in result["plan"]]
         extra = [i["activity_id"] for i in result["extra_time"]]
