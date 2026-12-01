@@ -1,0 +1,108 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/newsreader";
+@import "@fontsource-variable/jetbrains-mono";
+@import "@fontsource/roboto/400.css";
+@import "@fontsource/roboto/500.css";
+@import "@fontsource/roboto/700.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-heading: 'Newsreader Variable', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Roboto', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, 'Cascadia Code', monospace;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-strong: var(--strong);
+  --color-strong-soft: var(--strong-soft);
+  --color-suspected: var(--suspected);
+  --color-suspected-soft: var(--suspected-soft);
+  --color-weak: var(--weak);
+  --color-weak-soft: var(--weak-soft);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+}
+
+/* Light theme only (plan section 0). Semantic tokens; components never use raw hex. */
+:root {
+  --radius: 0.625rem;
+  --background: #f6f4ee;
+  --foreground: #1b2433;
+  --card: #ffffff;
+  --card-foreground: #1b2433;
+  --popover: #ffffff;
+  --popover-foreground: #1b2433;
+  --primary: #243b6b;
+  --primary-foreground: #ffffff;
+  --secondary: #ece9e0;
+  --secondary-foreground: #1b2433;
+  --muted: #efede5;
+  --muted-foreground: #565e6e;
+  --accent: #e4eaf5;
+  --accent-foreground: #243b6b;
+  --destructive: #b42318;
+  --border: #dad6c9;
+  --input: #c9c4b4;
+  --ring: #3b5ba5;
+
+  /* Evidence strength: text colour + soft background (both >= 4.5:1 together). */
+  --strong: #0b5c3f;
+  --strong-soft: #def2e8;
+  --suspected: #804506;
+  --suspected-soft: #fcefd6;
+  --weak: #454d5c;
+  --weak-soft: #e8eaee;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    font-size: 16px;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    line-height: 1.5;
+  }
+  h1, h2, h3, h4 {
+    @apply font-heading tracking-tight;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  button, [role="button"], [role="radio"], [role="checkbox"], summary {
+    cursor: pointer;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
