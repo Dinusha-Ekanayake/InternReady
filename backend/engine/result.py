@@ -37,6 +37,7 @@ def _summary(engine: EngineBase, answers: dict) -> dict:
         "total_hours": time_fact["total_hours"],
         "format_known": not _facts_of(engine, FormatUnknown),
         "components": components,
+        "follow_ups_asked": [q for q in answers if kb.questions[q].get("follow_up")],
     }
 
 

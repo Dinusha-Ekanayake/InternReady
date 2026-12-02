@@ -1,6 +1,6 @@
 // Mirrors backend/api/schemas.py. Keep the two in sync.
 
-export type AnswerValue = string | string[]
+export type AnswerValue = string | number | string[]
 export type Answers = Record<string, AnswerValue>
 
 export type EvidenceStatus = 'strong' | 'suspected' | 'insufficient'
@@ -9,14 +9,19 @@ export type Stage = 'context' | 'evidence' | 'diagnostic'
 export interface Option {
   id: string
   label: string
+  hint: string
 }
 
 export interface Question {
   id: string
   stage: Stage
-  type: 'single' | 'multi'
+  type: 'single' | 'multi' | 'number'
   text: string
   options: Option[]
+  min: number | null
+  max: number | null
+  step: number | null
+  unit: string | null
   is_follow_up: boolean
   skippable: boolean
   why_asking: string
@@ -31,12 +36,13 @@ export interface Summary {
   total_hours: number
   format_known: boolean
   components: string[]
+  follow_ups_asked: string[]
 }
 
 export interface AreaStatus {
   area: string
   title: string
-  status: 'needs_attention' | 'weak_signal' | 'no_gap_found'
+  status: 'needs_attention' | 'weak_signal' | 'no_gap_found' | 'not_in_interview'
   importance: number
   gaps: string[]
 }
@@ -81,6 +87,8 @@ export interface PlanItem {
   confidence_status: EvidenceStatus
   boost: number
   addresses: string[]
+  reason: string
+  alternative: string
   scheduled: boolean
   days: number[]
   why: WhyStep[]
@@ -125,6 +133,7 @@ export interface Assumption {
   label: string
   cf: number
   reason: string
+  conditional_advice: string[]
 }
 
 export interface NotConsidered {
@@ -188,6 +197,9 @@ export interface RuleDoc {
   cf: number | null
   evidence: string[]
   plain_english: string
+  reason: string | null
+  rationale: string
+  weight_status: string
   source: string
   review_status: string
 }
@@ -200,6 +212,7 @@ export interface ActivityFrame {
   est_hours: number
   addresses: string[]
   prerequisite_of: string[]
+  alternative: string
 }
 
 export interface GapFrame {

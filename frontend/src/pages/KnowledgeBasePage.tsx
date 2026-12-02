@@ -52,11 +52,19 @@ function RulesTable({ rules }: { rules: RuleDoc[] }) {
                 <TableCell className="align-top text-sm whitespace-normal">{rule.module}</TableCell>
                 <TableCell className="align-top font-mono text-sm">{rule.salience}</TableCell>
                 <TableCell className="align-top font-mono text-sm">{rule.cf ?? '–'}</TableCell>
-                <TableCell className="align-top text-sm whitespace-normal">{rule.plain_english}</TableCell>
+                <TableCell className="align-top text-sm whitespace-normal">
+                  <p>{rule.plain_english}</p>
+                  <p className="mt-1 text-xs text-muted-foreground">
+                    <span className="font-medium">Rationale:</span> {rule.rationale}
+                  </p>
+                </TableCell>
                 <TableCell className="align-top">
                   <span className="rounded-full bg-suspected-soft px-2 py-0.5 text-xs font-medium text-suspected">
                     {rule.review_status}
                   </span>
+                  {rule.weight_status === 'provisional' && (
+                    <span className="mt-1 block text-xs text-muted-foreground">weight provisional</span>
+                  )}
                 </TableCell>
               </TableRow>
             ))}
@@ -87,6 +95,7 @@ function FramesTable({ data }: { data: Knowledge }) {
                 <TableCell className="align-top whitespace-normal">
                   <p className="text-sm font-medium">{activity.title}</p>
                   <p className="font-mono text-xs text-muted-foreground">{activity.id}</p>
+                  <p className="mt-1 text-xs text-muted-foreground">Alternative: {activity.alternative}</p>
                 </TableCell>
                 <TableCell className="align-top text-sm whitespace-normal">{data.areas[activity.area]}</TableCell>
                 <TableCell className="align-top font-mono text-sm">{formatHours(activity.est_hours)}</TableCell>

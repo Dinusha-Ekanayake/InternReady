@@ -44,6 +44,7 @@ class SummaryOut(BaseModel):
     total_hours: float
     format_known: bool
     components: list[str]
+    follow_ups_asked: list[str]
 
 
 class AreaStatusOut(BaseModel):

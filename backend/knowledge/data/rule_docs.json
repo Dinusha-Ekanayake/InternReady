@@ -86,7 +86,7 @@
         "<topic> follow-up answer"
       ],
       "plain_english": "IF both the base question and its follow-up on the same topic were answered incorrectly THEN there is strong evidence of a gap in that topic.",
-      "reason": "you answered both questions on {topic} incorrectly",
+      "reason": "you did not answer either question on {topic} correctly",
       "rationale": "Two independent wrong answers are strong evidence, but two questions sample only part of a topic, so the weight stays below 0.8.",
       "weight_status": "provisional",
       "source": "Draft – pending expert review",
@@ -101,7 +101,7 @@
         "<topic> base answer"
       ],
       "plain_english": "IF the base question on a topic was answered incorrectly AND the follow-up was not answered correctly THEN a gap in that topic is suspected.",
-      "reason": "you answered a question on {topic} incorrectly",
+      "reason": "you did not answer a question on {topic} correctly",
       "rationale": "A single wrong answer may be a slip, so it only makes the gap 'Suspected'.",
       "weight_status": "provisional",
       "source": "Draft – pending expert review",

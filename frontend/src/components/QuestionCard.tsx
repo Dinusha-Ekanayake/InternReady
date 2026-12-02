@@ -48,6 +48,56 @@ function WhyAsking({ question }: { question: Question }) {
   )
 }
 
+function OptionText({ option }: { option: Option }) {
+  return (
+    <span className="grid">
+      <span>{option.label}</span>
+      {option.hint && <span className="text-sm text-muted-foreground">{option.hint}</span>}
+    </span>
+  )
+}
+
+function NumberChoice(props: {
+  question: Question
+  value: string
+  onChange: (value: string) => void
+}) {
+  const { question } = props
+  return (
+    <label className="flex items-center gap-3 text-base">
+      <input
+        type="number"
+        inputMode="decimal"
+        min={question.min ?? undefined}
+        max={question.max ?? undefined}
+        step={question.step ?? undefined}
+        value={props.value}
+        onChange={(event) => props.onChange(event.target.value)}
+        className="h-12 w-32 rounded-lg border border-input bg-card px-3 font-mono text-lg"
+        aria-label={question.text}
+        autoFocus
+      />
+      <span className="text-muted-foreground">{question.unit}</span>
+      <span className="text-sm text-muted-foreground">
+        ({question.min}–{question.max})
+      </span>
+    </label>
+  )
+}
+
+function parseNumber(question: Question, raw: string): number | null {
+  if (raw.trim() === '') return null
+  const value = Number(raw)
+  if (!Number.isFinite(value)) return null
+  if (question.min !== null && value < question.min) return null
+  if (question.max !== null && value > question.max) return null
+  if (question.step !== null && question.min !== null) {
+    const steps = (value - question.min) / question.step
+    if (Math.abs(steps - Math.round(steps)) > 1e-9) return null
+  }
+  return value
+}
+
 function SingleChoice(props: {
   options: Option[]
   value: string
@@ -58,7 +108,7 @@ function SingleChoice(props: {
       {props.options.map((option) => (
         <label key={option.id} className={ROW_STYLE}>
           <RadioGroupItem value={option.id} className="mt-1" />
-          <span>{option.label}</span>
+          <OptionText option={option} />
         </label>
       ))}
     </RadioGroup>
@@ -81,7 +131,7 @@ function MultiChoice(props: {
               props.onChange(toggleMulti(props.value, option.id, checked))
             }
           />
-          <span>{option.label}</span>
+          <OptionText option={option} />
         </label>
       ))}
     </div>
@@ -99,11 +149,26 @@ export function QuestionCard({
 }: Props) {
   const [single, setSingle] = useState<string>(typeof initial === 'string' ? initial : '')
   const [multi, setMulti] = useState<string[]>(Array.isArray(initial) ? initial : [])
-  const hasAnswer = question.type === 'single' ? single !== '' : multi.length > 0
+  const [numberText, setNumberText] = useState<string>(
+    typeof initial === 'number' ? String(initial) : '',
+  )
+  const numberValue = question.type === 'number' ? parseNumber(question, numberText) : null
+  const hasAnswer =
+    question.type === 'single'
+      ? single !== ''
+      : question.type === 'multi'
+        ? multi.length > 0
+        : numberValue !== null
+
+  function answerValue(): AnswerValue {
+    if (question.type === 'single') return single
+    if (question.type === 'multi') return multi
+    return numberValue ?? 0
+  }
 
   function handleSubmit(event: FormEvent) {
     event.preventDefault()
-    if (hasAnswer && !busy) onSubmit(question.type === 'single' ? single : multi)
+    if (hasAnswer && !busy) onSubmit(answerValue())
   }
 
   return (
@@ -122,10 +187,14 @@ export function QuestionCard({
           <h2 className="text-2xl leading-snug font-medium">{question.text}</h2>
         </CardHeader>
         <CardContent className="grid gap-4 px-6">
-          {question.type === 'single' ? (
+          {question.type === 'single' && (
             <SingleChoice options={question.options} value={single} onChange={setSingle} />
-          ) : (
+          )}
+          {question.type === 'multi' && (
             <MultiChoice options={question.options} value={multi} onChange={setMulti} />
+          )}
+          {question.type === 'number' && (
+            <NumberChoice question={question} value={numberText} onChange={setNumberText} />
           )}
           <WhyAsking question={question} />
         </CardContent>

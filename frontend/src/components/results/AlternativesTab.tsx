@@ -77,6 +77,13 @@ export function AlternativesTab({ result }: Props) {
                 </span>
                 <ConfidenceBadge cf={item.cf} status={status(item.cf)} label="Assumed" />
                 <span className="text-muted-foreground">{item.reason}</span>
+                {item.conditional_advice.length > 0 && (
+                  <ul className="mt-1 w-full list-disc space-y-0.5 pl-5 text-muted-foreground">
+                    {item.conditional_advice.map((advice) => (
+                      <li key={advice}>{advice}</li>
+                    ))}
+                  </ul>
+                )}
               </li>
             ))}
           </ul>

@@ -32,7 +32,7 @@ export function SummaryStrip({ result }: Props) {
       <Fact label="Gaps to act on">
         {actedOn} of {gaps.length} found
       </Fact>
-      <Fact label="Plan">
+      <Fact label="Recommendations">
         {plan.length} {plan.length === 1 ? 'activity' : 'activities'}
       </Fact>
     </dl>
