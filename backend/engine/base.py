@@ -123,13 +123,22 @@ class EngineBase(KnowledgeEngine):
         label = self.kb.option_label(question_id, value)
         self.annotate(f"{question_id} resolved from {via}: {label}", subject=question_id)
 
-    def assume(self, rule_id: str, question_id: str, value: str, cf: float, reason: str) -> None:
+    def assume(
+        self,
+        rule_id: str,
+        question_id: str,
+        value: str,
+        cf: float,
+        reason: str,
+        conditional_advice: tuple[str, ...] = (),
+    ) -> None:
         self.declare(Answer(qid=question_id, value=value, cf=cf, correct=None,
                             topic=None, step=None, assumed=True, via=None))
         label = self.kb.option_label(question_id, value)
         self.assumptions.append(
             {"rule_id": rule_id, "question_id": question_id, "value": value,
-             "label": label, "cf": cf, "reason": reason}
+             "label": label, "cf": cf, "reason": reason,
+             "conditional_advice": list(conditional_advice)}
         )
         self.annotate(f"assumed {question_id} = {label} (evidence CF {format_cf(cf)})",
                       cf=cf, subject=question_id)

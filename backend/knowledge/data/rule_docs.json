@@ -9,7 +9,10 @@
         "C3",
         "C4"
       ],
-      "plain_english": "IF the days left and hours per day are known THEN derive the time status (short: up to 7 days, medium: 8–14 days, long: 15+ days) and the total preparation budget.",
+      "plain_english": "IF the days left and hours per day are known THEN derive the time status (short: up to 7 days, medium: 8–14 days, long: 15+ days) and the total preparation time.",
+      "reason": null,
+      "rationale": "Mentors plan differently for a few days than for a few weeks; 7 and 14 days are the planned cut-offs.",
+      "weight_status": "not_applicable",
       "source": "Draft – pending expert review",
       "review_status": "draft"
     },
@@ -22,6 +25,9 @@
         "C2"
       ],
       "plain_english": "IF the interview format is unknown THEN treat every preparation area as possibly relevant (format relevance 0.7) and remember that the format is unknown.",
+      "reason": null,
+      "rationale": "Without the format no area can be ruled out, but none is certain either.",
+      "weight_status": "not_applicable",
       "source": "Draft – pending expert review",
       "review_status": "draft"
     },
@@ -34,6 +40,9 @@
         "C2"
       ],
       "plain_english": "IF the interview format is known THEN areas covered by a known round get format relevance 1.0 and the other areas get 0.5.",
+      "reason": null,
+      "rationale": "Areas that will be tested matter most; others still matter a little because interviews often drift.",
+      "weight_status": "not_applicable",
       "source": "Draft – pending expert review",
       "review_status": "draft"
     },
@@ -46,6 +55,9 @@
         "C1"
       ],
       "plain_english": "IF the target role is known THEN look up how relevant each preparation area is for that role.",
+      "reason": null,
+      "rationale": "For example, coding rounds weigh more for SE roles and project discussion more for AI/ML roles.",
+      "weight_status": "not_applicable",
       "source": "Draft – pending expert review",
       "review_status": "draft"
     },
@@ -57,7 +69,10 @@
       "evidence": [
         "<topic> base answer"
       ],
-      "plain_english": "IF a diagnostic question was answered incorrectly AND its follow-up has not been answered THEN ask the follow-up question to differentiate a real gap from a slip (cover-and-differentiate).",
+      "plain_english": "IF a diagnostic question was answered incorrectly or 'not sure' AND its follow-up has not been answered THEN ask the follow-up question to tell a real gap from a slip (cover-and-differentiate).",
+      "reason": null,
+      "rationale": "One answer is weak evidence; a second question on the same topic differentiates (MOLE, slide 126).",
+      "weight_status": "not_applicable",
       "source": "Draft – pending expert review",
       "review_status": "draft"
     },
@@ -65,12 +80,15 @@
       "id": "D-02",
       "module": "KB-2 Diagnostic",
       "salience": 80,
-      "cf": 0.85,
+      "cf": 0.75,
       "evidence": [
         "<topic> base answer",
         "<topic> follow-up answer"
       ],
       "plain_english": "IF both the base question and its follow-up on the same topic were answered incorrectly THEN there is strong evidence of a gap in that topic.",
+      "reason": "you answered both questions on {topic} incorrectly",
+      "rationale": "Two independent wrong answers are strong evidence, but two questions sample only part of a topic, so the weight stays below 0.8.",
+      "weight_status": "provisional",
       "source": "Draft – pending expert review",
       "review_status": "draft"
     },
@@ -83,6 +101,9 @@
         "<topic> base answer"
       ],
       "plain_english": "IF the base question on a topic was answered incorrectly AND the follow-up was not answered correctly THEN a gap in that topic is suspected.",
+      "reason": "you answered a question on {topic} incorrectly",
+      "rationale": "A single wrong answer may be a slip, so it only makes the gap 'Suspected'.",
+      "weight_status": "provisional",
       "source": "Draft – pending expert review",
       "review_status": "draft"
     },
@@ -96,6 +117,9 @@
         "<topic> follow-up answer"
       ],
       "plain_english": "IF the base question was answered incorrectly BUT the follow-up was answered correctly THEN the evidence is mixed: a gap is only weakly suspected.",
+      "reason": "your answers on {topic} were mixed (one wrong, one right)",
+      "rationale": "Contradicting answers leave the gap weakly supported; a short revision is still sensible.",
+      "weight_status": "provisional",
       "source": "Draft – pending expert review",
       "review_status": "draft"
     },
@@ -108,6 +132,9 @@
         "E1"
       ],
       "plain_english": "IF coding practice in the last month was none or occasional THEN there is moderate evidence of a coding-practice gap.",
+      "reason": "you have done little coding practice in the last month",
+      "rationale": "Practice volume is a known predictor of coding-round performance, but it is self-reported.",
+      "weight_status": "provisional",
       "source": "Draft – pending expert review",
       "review_status": "draft"
     },
@@ -120,6 +147,9 @@
         "E2"
       ],
       "plain_english": "IF the student has no relevant project to demonstrate THEN there is strong evidence of the 'no relevant project' gap.",
+      "reason": "you do not have a relevant project to discuss yet",
+      "rationale": "This is a direct statement of fact by the student, so the weight is high.",
+      "weight_status": "provisional",
       "source": "Draft – pending expert review",
       "review_status": "draft"
     },
@@ -129,9 +159,13 @@
       "salience": 70,
       "cf": 0.7,
       "evidence": [
-        "E3"
+        "E3",
+        "E4"
       ],
-      "plain_english": "IF the student's contribution to the project was mainly documentation or testing THEN personal ownership of the project is unclear.",
+      "plain_english": "IF the student's contribution was mainly testing or documentation AND they can only partly or not explain their contribution THEN personal ownership of the project is unclear.",
+      "reason": "your contribution was mainly testing or documentation and you are not yet confident explaining it",
+      "rationale": "Testing or documentation work is real ownership on its own; only the combination with difficulty explaining it suggests a gap.",
+      "weight_status": "provisional",
       "source": "Draft – pending expert review",
       "review_status": "draft"
     },
@@ -143,7 +177,10 @@
       "evidence": [
         "E4"
       ],
-      "plain_english": "IF the student can only partly or not explain the project's design decisions THEN there is a project-explanation gap (weakened because this is a self-rating).",
+      "plain_english": "IF the student can only partly or not explain their project's contribution, decisions and limitations THEN there is a project-explanation gap (weakened because this is a self-rating).",
+      "reason": "you said you can only partly explain your project's decisions",
+      "rationale": "Explaining one's own project is central in internship interviews; the self-rating discount (0.6) keeps it 'Suspected'.",
+      "weight_status": "provisional",
       "source": "Draft – pending expert review",
       "review_status": "draft"
     },
@@ -156,6 +193,9 @@
         "E5"
       ],
       "plain_english": "IF previous interview feedback mentioned coding THEN there is moderate evidence of a coding-practice gap.",
+      "reason": "a previous interviewer flagged your coding",
+      "rationale": "Specific feedback from an interviewer is stronger than a self-rating but refers to a past interview.",
+      "weight_status": "provisional",
       "source": "Draft – pending expert review",
       "review_status": "draft"
     },
@@ -168,6 +208,9 @@
         "E5"
       ],
       "plain_english": "IF previous interview feedback mentioned explaining the project THEN there is evidence of a project-explanation gap.",
+      "reason": "a previous interviewer said you struggled to explain your project",
+      "rationale": "Direct interviewer feedback on the same skill is strong evidence.",
+      "weight_status": "provisional",
       "source": "Draft – pending expert review",
       "review_status": "draft"
     },
@@ -180,6 +223,9 @@
         "E5"
       ],
       "plain_english": "IF previous interview feedback mentioned communication THEN there is evidence of a communication gap.",
+      "reason": "a previous interviewer flagged your communication",
+      "rationale": "Direct interviewer feedback, slightly lower because communication varies with nerves on the day.",
+      "weight_status": "provisional",
       "source": "Draft – pending expert review",
       "review_status": "draft"
     },
@@ -192,6 +238,9 @@
         "E6"
       ],
       "plain_english": "IF the student rates their interview communication confidence as low THEN a communication gap is suspected (weakened because this is a self-rating).",
+      "reason": "you rated your interview communication confidence as low",
+      "rationale": "Low confidence often shows in interviews, but it is a self-rating, so it is discounted to 'Suspected'.",
+      "weight_status": "provisional",
       "source": "Draft – pending expert review",
       "review_status": "draft"
     },
@@ -204,6 +253,9 @@
         "E7"
       ],
       "plain_english": "IF the student has not prepared answers to common behavioural questions THEN there is a behavioural-preparation gap.",
+      "reason": "you have not prepared answers to common behavioural questions",
+      "rationale": "Unprepared behavioural answers are a common, easily fixed weakness.",
+      "weight_status": "provisional",
       "source": "Draft – pending expert review",
       "review_status": "draft"
     },
@@ -215,7 +267,10 @@
       "evidence": [
         "E1"
       ],
-      "plain_english": "ASK: IF the coding-practice question was skipped THEN ask a more concrete follow-up (how many problems solved in the last month).",
+      "plain_english": "ASK: IF the coding-practice question was skipped THEN ask a more concrete follow-up (how many problems were solved in the last month).",
+      "reason": null,
+      "rationale": "A concrete count is easier to answer than a vague rating.",
+      "weight_status": "not_applicable",
       "source": "Draft – pending expert review",
       "review_status": "draft"
     },
@@ -229,6 +284,9 @@
         "E1b"
       ],
       "plain_english": "RESOLVE: IF the coding-practice question was skipped BUT the follow-up was answered THEN use the follow-up answer as the coding-practice value.",
+      "reason": null,
+      "rationale": "The follow-up answer is the student's own statement, so it is used as normal evidence.",
+      "weight_status": "not_applicable",
       "source": "Draft – pending expert review",
       "review_status": "draft"
     },
@@ -241,7 +299,10 @@
         "E1",
         "E1b"
       ],
-      "plain_english": "ASSUME: IF coding practice is still unknown after the follow-up THEN assume 'occasional' with evidence confidence 0.5 and label it as an assumption.",
+      "plain_english": "ASSUME: IF coding practice is still unknown after the follow-up THEN assume 'occasional' with evidence confidence 0.5, label it as an assumption and give conditional advice.",
+      "reason": null,
+      "rationale": "'Occasional' is the middle option, so if the assumption is wrong it is wrong by at most one level; evidence CF 0.5 means it cannot create an actionable gap on its own.",
+      "weight_status": "provisional",
       "source": "Draft – pending expert review",
       "review_status": "draft"
     },
@@ -256,6 +317,9 @@
         "E6"
       ],
       "plain_english": "IGNORE: IF a project-contribution, project-explanation or communication question was skipped THEN do not use the rule that depends on it and list it under 'Not considered'.",
+      "reason": null,
+      "rationale": "Guessing these would put words in the student's mouth, so the rule is left out instead.",
+      "weight_status": "not_applicable",
       "source": "Draft – pending expert review",
       "review_status": "draft"
     },
@@ -268,6 +332,9 @@
         "Gap"
       ],
       "plain_english": "IF a gap has at least 'Suspected' confidence (CF 0.4 or more) THEN recommend each preparation activity that addresses that gap.",
+      "reason": null,
+      "rationale": "Gaps below 'Suspected' are reported but not acted on, so weak evidence does not fill the plan.",
+      "weight_status": "not_applicable",
       "source": "Draft – pending expert review",
       "review_status": "draft"
     },
@@ -281,6 +348,9 @@
         "E2"
       ],
       "plain_english": "IF an AI/ML student has an evaluation gap AND has a relevant project THEN also recommend reviewing the evaluation choices in their own project (multi-step chain).",
+      "reason": "you have a relevant project and interviewers will ask how you evaluated it",
+      "rationale": "Interviewers test evaluation knowledge through the candidate's own project.",
+      "weight_status": "not_applicable",
       "source": "Draft – pending expert review",
       "review_status": "draft"
     },
@@ -293,6 +363,9 @@
         "Time status"
       ],
       "plain_english": "IF time is short AND building a new project is recommended THEN defer it (not enough time to finish and learn from a new project).",
+      "reason": null,
+      "rationale": "A half-built project rushed in a few days is hard to defend in an interview.",
+      "weight_status": "not_applicable",
       "source": "Draft – pending expert review",
       "review_status": "draft"
     },
@@ -305,6 +378,9 @@
         "Recommendations"
       ],
       "plain_english": "IF activity A is a prerequisite of activity B AND both are recommended THEN schedule A before B.",
+      "reason": null,
+      "rationale": "Foundations first: you cannot defend your project's evaluation before you understand evaluation.",
+      "weight_status": "not_applicable",
       "source": "Draft – pending expert review",
       "review_status": "draft"
     },
@@ -318,6 +394,9 @@
         "C2"
       ],
       "plain_english": "IF a project gap exists AND a project discussion is expected or the format is unknown THEN raise the priority of the project walkthrough (interviewers almost always probe the project).",
+      "reason": "your interview includes, or may include, a project discussion",
+      "rationale": "Internship interviews almost always ask about the candidate's own project.",
+      "weight_status": "not_applicable",
       "source": "Draft – pending expert review",
       "review_status": "draft"
     },
@@ -330,6 +409,9 @@
         "Recommendations"
       ],
       "plain_english": "IF no activity was recommended THEN do not invent gaps: recommend only light revision.",
+      "reason": "no significant gaps were found",
+      "rationale": "An expert does not invent problems; light revision keeps the student sharp.",
+      "weight_status": "not_applicable",
       "source": "Draft – pending expert review",
       "review_status": "draft"
     },
@@ -342,6 +424,9 @@
         "Deferred build_small_project"
       ],
       "plain_english": "IF building a project was deferred for lack of time THEN recommend presenting the best coursework project instead and preparing a walkthrough of it.",
+      "reason": "there is not enough time to build a new project, so presenting existing coursework is the next best option",
+      "rationale": "Coursework the student understands well is better evidence than a rushed new project.",
+      "weight_status": "not_applicable",
       "source": "Draft – pending expert review",
       "review_status": "draft"
     },
@@ -355,6 +440,9 @@
         "C2"
       ],
       "plain_english": "IF an SE student does not know the interview format THEN offer Plan B: if a coding round is confirmed, shift about 40% of the hours to coding practice.",
+      "reason": null,
+      "rationale": "Coding rounds are common for SE internships, so this is the most likely change of plan.",
+      "weight_status": "not_applicable",
       "source": "Draft – pending expert review",
       "review_status": "draft"
     },
@@ -368,6 +456,24 @@
         "C2"
       ],
       "plain_english": "IF an AI/ML student does not know the interview format THEN offer Plan B for a confirmed technical Q&A round or a confirmed project-only discussion.",
+      "reason": null,
+      "rationale": "AI/ML interviews usually lean towards either concepts or the project; each needs a different emphasis.",
+      "weight_status": "not_applicable",
+      "source": "Draft – pending expert review",
+      "review_status": "draft"
+    },
+    {
+      "id": "ALT-03",
+      "module": "KB-6 Alternatives",
+      "salience": 30,
+      "cf": null,
+      "evidence": [
+        "C3"
+      ],
+      "plain_english": "IF there are 3 days or fewer THEN offer a minimum plan in case time runs out: only the top two recommendations plus one out-loud rehearsal.",
+      "reason": null,
+      "rationale": "With very little time it is better to do two things well than everything badly.",
+      "weight_status": "not_applicable",
       "source": "Draft – pending expert review",
       "review_status": "draft"
     }

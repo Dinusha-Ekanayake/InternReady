@@ -59,6 +59,18 @@ def test_every_rule_is_marked_as_a_draft_pending_review(kb):
         assert doc["source"].startswith("Draft")
 
 
+def test_every_rule_documents_its_rationale(kb):
+    for doc in kb.rule_docs.values():
+        assert doc["rationale"], doc["id"]
+        expected = "provisional" if doc["cf"] is not None else "not_applicable"
+        assert doc["weight_status"] == expected, doc["id"]
+
+
+def test_every_activity_offers_an_alternative(kb):
+    for activity_id, activity in kb.activities.items():
+        assert activity["alternative"], activity_id
+
+
 def test_rule_strengths_are_valid_certainty_factors(kb):
     for doc in kb.rule_docs.values():
         if doc["cf"] is not None:

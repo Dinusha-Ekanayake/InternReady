@@ -13,6 +13,9 @@ ACTION_THRESHOLD = SUSPECTED_THRESHOLD  # gaps below this are not acted on
 EVIDENCE_CF_ANSWERED = 1.0
 EVIDENCE_CF_SELF_RATING = 0.6
 EVIDENCE_CF_ASSUMED = 0.5
+# 'Not sure' on a diagnostic question signals a gap, but more weakly than
+# choosing a wrong answer, so it carries less evidential weight.
+EVIDENCE_CF_UNSURE = 0.7
 
 _PRECISION = 4
 

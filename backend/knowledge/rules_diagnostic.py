@@ -73,9 +73,14 @@ class DiagnosticRules:
     def no_project(self, a):
         self.contribute("D-06", "no_relevant_project", [a])
 
-    @kb_rule("D-07", AS.a << Answer(qid="E3", value="docs_testing"), salience=SAL_SUSPECTED)
-    def unclear_ownership(self, a):
-        self.contribute("D-07", "project_ownership", [a])
+    @kb_rule(
+        "D-07",
+        AS.a << Answer(qid="E3", value="docs_testing"),
+        AS.b << Answer(qid="E4", value=_one_of("partly", "no")),
+        salience=SAL_SUSPECTED,
+    )
+    def unclear_ownership(self, a, b):
+        self.contribute("D-07", "project_ownership", [a, b])
 
     @kb_rule("D-08", AS.a << Answer(qid="E4", value=_one_of("partly", "no")),
              salience=SAL_SUSPECTED)

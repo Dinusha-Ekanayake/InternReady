@@ -57,11 +57,13 @@
       "options": [
         {
           "id": "se",
-          "label": "Software Engineering"
+          "label": "Software Engineering",
+          "hint": "Backend, frontend or full-stack internships"
         },
         {
           "id": "aiml",
-          "label": "AI / Machine Learning"
+          "label": "AI / Machine Learning",
+          "hint": "Machine learning, data science or AI internships"
         }
       ]
     },
@@ -73,28 +75,33 @@
       "role": null,
       "requires": null,
       "evidence_cf": 1.0,
-      "text": "Which parts of the interview do you already know about? (select all that apply)",
-      "why_asking": "Knowing the interview format tells the system which preparation areas to emphasise. If it is unknown, the system gives alternative plans.",
+      "text": "Which parts of the interview do you know about?",
+      "why_asking": "Knowing the interview format tells the system which areas to emphasise and which checks to run. If it is unknown, the system gives alternative plans.",
       "options": [
         {
           "id": "coding",
-          "label": "Coding test"
+          "label": "Coding test",
+          "hint": "Live coding or an online assessment"
         },
         {
           "id": "technical",
-          "label": "Technical Q&A"
+          "label": "Technical Q&A",
+          "hint": "Questions on concepts and fundamentals"
         },
         {
           "id": "project",
-          "label": "Project discussion"
+          "label": "Project discussion",
+          "hint": "Walking through a project you built"
         },
         {
           "id": "hr",
-          "label": "HR / behavioural round"
+          "label": "HR / behavioural",
+          "hint": "Teamwork, motivation and attitude questions"
         },
         {
           "id": "unknown",
-          "label": "I don't know the format yet"
+          "label": "I don't know yet",
+          "hint": "The invitation did not say"
         }
       ]
     },
@@ -102,71 +109,47 @@
       "id": "C3",
       "stage": "context",
       "kind": "context",
-      "type": "single",
+      "type": "number",
       "role": null,
       "requires": null,
       "evidence_cf": 1.0,
       "text": "How many days are left until the interview?",
       "why_asking": "The time left decides what is realistic to prepare, for example whether starting a new project makes sense.",
-      "options": [
+      "min": 1,
+      "max": 60,
+      "increment": 1,
+      "unit": "days",
+      "time_status_bands": [
         {
-          "id": "d1_2",
-          "label": "1–2 days",
-          "planning_value": 2,
-          "time_status": "short"
+          "max_days": 7,
+          "status": "short"
         },
         {
-          "id": "d3_7",
-          "label": "3–7 days",
-          "planning_value": 5,
-          "time_status": "short"
+          "max_days": 14,
+          "status": "medium"
         },
         {
-          "id": "d8_14",
-          "label": "8–14 days",
-          "planning_value": 11,
-          "time_status": "medium"
-        },
-        {
-          "id": "d15_plus",
-          "label": "15+ days",
-          "planning_value": 15,
-          "time_status": "long"
+          "max_days": 60,
+          "status": "long"
         }
-      ]
+      ],
+      "options": []
     },
     {
       "id": "C4",
       "stage": "context",
       "kind": "context",
-      "type": "single",
+      "type": "number",
       "role": null,
       "requires": null,
       "evidence_cf": 1.0,
       "text": "How many hours per day can you spend preparing?",
-      "why_asking": "Days multiplied by hours per day gives the total preparation budget the plan must fit into.",
-      "options": [
-        {
-          "id": "h_lt1",
-          "label": "Less than 1 hour",
-          "planning_value": 0.5
-        },
-        {
-          "id": "h1_2",
-          "label": "1–2 hours",
-          "planning_value": 1.5
-        },
-        {
-          "id": "h3_4",
-          "label": "3–4 hours",
-          "planning_value": 3.5
-        },
-        {
-          "id": "h5_plus",
-          "label": "5+ hours",
-          "planning_value": 5
-        }
-      ]
+      "why_asking": "Days multiplied by hours per day gives the total preparation time the plan must fit into.",
+      "min": 0.5,
+      "max": 12,
+      "increment": 0.5,
+      "unit": "hours per day",
+      "options": []
     },
     {
       "id": "E1",
@@ -181,19 +164,23 @@
       "options": [
         {
           "id": "none",
-          "label": "None"
+          "label": "None",
+          "hint": "No practice problems recently"
         },
         {
           "id": "occasional",
-          "label": "Occasional (fewer than 10 problems)"
+          "label": "Occasional",
+          "hint": "Fewer than 10 problems"
         },
         {
           "id": "regular",
-          "label": "Regular (10+ problems)"
+          "label": "Regular",
+          "hint": "10 or more problems"
         },
         {
           "id": "skip",
-          "label": "Skip / not sure"
+          "label": "Skip / not sure",
+          "hint": "The system will ask another way or work without it"
         }
       ]
     },
@@ -221,19 +208,23 @@
       "options": [
         {
           "id": "zero",
-          "label": "None (0)"
+          "label": "None (0)",
+          "hint": ""
         },
         {
           "id": "few",
-          "label": "A few (1–9)"
+          "label": "A few (1-9)",
+          "hint": ""
         },
         {
           "id": "many",
-          "label": "10 or more"
+          "label": "10 or more",
+          "hint": ""
         },
         {
           "id": "skip",
-          "label": "Skip / not sure"
+          "label": "Skip / not sure",
+          "hint": "The system will ask another way or work without it"
         }
       ]
     },
@@ -250,11 +241,13 @@
       "options": [
         {
           "id": "yes",
-          "label": "Yes"
+          "label": "Yes",
+          "hint": "A project I can show and talk about"
         },
         {
           "id": "no",
-          "label": "No"
+          "label": "No",
+          "hint": "Nothing relevant to this role yet"
         }
       ]
     },
@@ -269,24 +262,28 @@
         "value": "yes"
       },
       "evidence_cf": 1.0,
-      "text": "What was your contribution to that project?",
-      "why_asking": "Tests the hypothesis: unclear personal ownership of the project, which interviewers probe.",
+      "text": "What was your main contribution to that project?",
+      "why_asking": "Interviewers ask what you personally did. Together with how well you can explain it, this tests the hypothesis: unclear personal ownership.",
       "options": [
         {
           "id": "core",
-          "label": "I built the core parts"
+          "label": "Built the core parts",
+          "hint": "Main features or the model"
         },
         {
           "id": "some",
-          "label": "I built some parts"
+          "label": "Built some parts",
+          "hint": "A few features or modules"
         },
         {
           "id": "docs_testing",
-          "label": "Mainly documentation / testing"
+          "label": "Mainly testing / documentation",
+          "hint": "Test plans, QA or write-ups"
         },
         {
           "id": "skip",
-          "label": "Skip / not sure"
+          "label": "Skip / not sure",
+          "hint": "The system will ask another way or work without it"
         }
       ]
     },
@@ -302,24 +299,28 @@
       },
       "evidence_cf": 0.6,
       "self_rating": true,
-      "text": "Can you explain the design decisions and limitations of that project?",
+      "text": "Can you explain your contribution, the design decisions and the limitations of that project?",
       "why_asking": "Tests the hypothesis: difficulty explaining the project. This is a self-rating, so the system treats it as weaker evidence.",
       "options": [
         {
           "id": "confident",
-          "label": "Yes, confidently"
+          "label": "Yes, confidently",
+          "hint": "I could explain it now without notes"
         },
         {
           "id": "partly",
-          "label": "Partly"
+          "label": "Partly",
+          "hint": "Some parts are unclear to me"
         },
         {
           "id": "no",
-          "label": "No"
+          "label": "Not really",
+          "hint": "I would struggle to explain it"
         },
         {
           "id": "skip",
-          "label": "Skip / not sure"
+          "label": "Skip / not sure",
+          "hint": "The system will ask another way or work without it"
         }
       ]
     },
@@ -331,24 +332,28 @@
       "role": null,
       "requires": null,
       "evidence_cf": 1.0,
-      "text": "Did you get specific feedback from a previous interview? (select all that apply)",
+      "text": "Did a previous interview give you specific feedback?",
       "why_asking": "Specific past feedback is stronger evidence of a gap than a self-rating.",
       "options": [
         {
           "id": "none",
-          "label": "None / this is my first interview"
+          "label": "None / first interview",
+          "hint": "No previous feedback"
         },
         {
           "id": "coding",
-          "label": "Coding"
+          "label": "Coding",
+          "hint": "Struggled with coding problems"
         },
         {
           "id": "project",
-          "label": "Explaining my project"
+          "label": "Explaining my project",
+          "hint": "Could not explain my work well"
         },
         {
           "id": "communication",
-          "label": "Communication"
+          "label": "Communication",
+          "hint": "Unclear or nervous answers"
         }
       ]
     },
@@ -366,19 +371,23 @@
       "options": [
         {
           "id": "low",
-          "label": "Low"
+          "label": "Low",
+          "hint": "I get nervous or lose my words"
         },
         {
           "id": "medium",
-          "label": "Medium"
+          "label": "Medium",
+          "hint": "Fine most of the time"
         },
         {
           "id": "high",
-          "label": "High"
+          "label": "High",
+          "hint": "Comfortable speaking"
         },
         {
           "id": "skip",
-          "label": "Skip / not sure"
+          "label": "Skip / not sure",
+          "hint": "The system will ask another way or work without it"
         }
       ]
     },
@@ -390,16 +399,18 @@
       "role": null,
       "requires": null,
       "evidence_cf": 1.0,
-      "text": "Have you prepared answers to common behavioural questions (e.g. 'tell me about a challenge')?",
+      "text": "Have you prepared answers to common behavioural questions?",
       "why_asking": "Tests the hypothesis: behavioural preparation gap.",
       "options": [
         {
           "id": "yes",
-          "label": "Yes"
+          "label": "Yes",
+          "hint": "For example 'Tell me about a challenge'"
         },
         {
           "id": "no",
-          "label": "No"
+          "label": "No",
+          "hint": "Not prepared yet"
         }
       ]
     },
@@ -418,23 +429,28 @@
       "options": [
         {
           "id": "a",
-          "label": "Abstraction"
+          "label": "Abstraction",
+          "hint": ""
         },
         {
           "id": "b",
-          "label": "Method overriding"
+          "label": "Method overriding",
+          "hint": ""
         },
         {
           "id": "c",
-          "label": "Method overloading"
+          "label": "Method overloading",
+          "hint": ""
         },
         {
           "id": "d",
-          "label": "Encapsulation"
+          "label": "Encapsulation",
+          "hint": ""
         },
         {
           "id": "unsure",
-          "label": "Not sure"
+          "label": "Not sure",
+          "hint": ""
         }
       ],
       "correct": "b"
@@ -454,23 +470,28 @@
       "options": [
         {
           "id": "a",
-          "label": "Method overloading"
+          "label": "Method overloading",
+          "hint": ""
         },
         {
           "id": "b",
-          "label": "Data hiding"
+          "label": "Data hiding",
+          "hint": ""
         },
         {
           "id": "c",
-          "label": "Polymorphism"
+          "label": "Polymorphism",
+          "hint": ""
         },
         {
           "id": "d",
-          "label": "Encapsulation"
+          "label": "Encapsulation",
+          "hint": ""
         },
         {
           "id": "unsure",
-          "label": "Not sure"
+          "label": "Not sure",
+          "hint": ""
         }
       ],
       "correct": "c",
@@ -491,23 +512,28 @@
       "options": [
         {
           "id": "a",
-          "label": "O(log n)"
+          "label": "O(log n)",
+          "hint": ""
         },
         {
           "id": "b",
-          "label": "O(n log n)"
+          "label": "O(n log n)",
+          "hint": ""
         },
         {
           "id": "c",
-          "label": "O(1)"
+          "label": "O(1)",
+          "hint": ""
         },
         {
           "id": "d",
-          "label": "O(n)"
+          "label": "O(n)",
+          "hint": ""
         },
         {
           "id": "unsure",
-          "label": "Not sure"
+          "label": "Not sure",
+          "hint": ""
         }
       ],
       "correct": "c"
@@ -527,23 +553,28 @@
       "options": [
         {
           "id": "a",
-          "label": "An array scanned linearly each time"
+          "label": "An array scanned linearly each time",
+          "hint": ""
         },
         {
           "id": "b",
-          "label": "A linked list"
+          "label": "A linked list",
+          "hint": ""
         },
         {
           "id": "c",
-          "label": "A stack"
+          "label": "A stack",
+          "hint": ""
         },
         {
           "id": "d",
-          "label": "A hash set"
+          "label": "A hash set",
+          "hint": ""
         },
         {
           "id": "unsure",
-          "label": "Not sure"
+          "label": "Not sure",
+          "hint": ""
         }
       ],
       "correct": "d",
@@ -564,23 +595,28 @@
       "options": [
         {
           "id": "a",
-          "label": "O(2n)"
+          "label": "O(2n)",
+          "hint": ""
         },
         {
           "id": "b",
-          "label": "O(n log n)"
+          "label": "O(n log n)",
+          "hint": ""
         },
         {
           "id": "c",
-          "label": "O(n²)"
+          "label": "O(n²)",
+          "hint": ""
         },
         {
           "id": "d",
-          "label": "O(n)"
+          "label": "O(n)",
+          "hint": ""
         },
         {
           "id": "unsure",
-          "label": "Not sure"
+          "label": "Not sure",
+          "hint": ""
         }
       ],
       "correct": "c"
@@ -600,23 +636,28 @@
       "options": [
         {
           "id": "a",
-          "label": "O(n)"
+          "label": "O(n)",
+          "hint": ""
         },
         {
           "id": "b",
-          "label": "O(1)"
+          "label": "O(1)",
+          "hint": ""
         },
         {
           "id": "c",
-          "label": "O(n log n)"
+          "label": "O(n log n)",
+          "hint": ""
         },
         {
           "id": "d",
-          "label": "O(log n)"
+          "label": "O(log n)",
+          "hint": ""
         },
         {
           "id": "unsure",
-          "label": "Not sure"
+          "label": "Not sure",
+          "hint": ""
         }
       ],
       "correct": "d",
@@ -637,23 +678,28 @@
       "options": [
         {
           "id": "a",
-          "label": "So the test score honestly estimates performance on new data"
+          "label": "So the test score honestly estimates performance on new data",
+          "hint": ""
         },
         {
           "id": "b",
-          "label": "Because the test set is smaller"
+          "label": "Because the test set is smaller",
+          "hint": ""
         },
         {
           "id": "c",
-          "label": "To make training faster"
+          "label": "To make training faster",
+          "hint": ""
         },
         {
           "id": "d",
-          "label": "To increase training accuracy"
+          "label": "To increase training accuracy",
+          "hint": ""
         },
         {
           "id": "unsure",
-          "label": "Not sure"
+          "label": "Not sure",
+          "hint": ""
         }
       ],
       "correct": "a"
@@ -673,23 +719,28 @@
       "options": [
         {
           "id": "a",
-          "label": "Training will be slower"
+          "label": "Training will be slower",
+          "hint": ""
         },
         {
           "id": "b",
-          "label": "Data leakage: information from the test set influenced training"
+          "label": "Data leakage: information from the test set influenced training",
+          "hint": ""
         },
         {
           "id": "c",
-          "label": "There is no problem; scaling is always done on all the data"
+          "label": "There is no problem; scaling is always done on all the data",
+          "hint": ""
         },
         {
           "id": "d",
-          "label": "The model will underfit"
+          "label": "The model will underfit",
+          "hint": ""
         },
         {
           "id": "unsure",
-          "label": "Not sure"
+          "label": "Not sure",
+          "hint": ""
         }
       ],
       "correct": "b",
@@ -710,23 +761,28 @@
       "options": [
         {
           "id": "a",
-          "label": "Overfitting"
+          "label": "Overfitting",
+          "hint": ""
         },
         {
           "id": "b",
-          "label": "Underfitting"
+          "label": "Underfitting",
+          "hint": ""
         },
         {
           "id": "c",
-          "label": "A perfect model"
+          "label": "A perfect model",
+          "hint": ""
         },
         {
           "id": "d",
-          "label": "A bug in the accuracy metric"
+          "label": "A bug in the accuracy metric",
+          "hint": ""
         },
         {
           "id": "unsure",
-          "label": "Not sure"
+          "label": "Not sure",
+          "hint": ""
         }
       ],
       "correct": "a"
@@ -746,23 +802,28 @@
       "options": [
         {
           "id": "a",
-          "label": "Use a more complex model"
+          "label": "Use a more complex model",
+          "hint": ""
         },
         {
           "id": "b",
-          "label": "Add regularisation or collect more training data"
+          "label": "Add regularisation or collect more training data",
+          "hint": ""
         },
         {
           "id": "c",
-          "label": "Train for many more epochs"
+          "label": "Train for many more epochs",
+          "hint": ""
         },
         {
           "id": "d",
-          "label": "Remove the validation set"
+          "label": "Remove the validation set",
+          "hint": ""
         },
         {
           "id": "unsure",
-          "label": "Not sure"
+          "label": "Not sure",
+          "hint": ""
         }
       ],
       "correct": "b",
@@ -783,23 +844,28 @@
       "options": [
         {
           "id": "a",
-          "label": "The dataset is too small"
+          "label": "The dataset is too small",
+          "hint": ""
         },
         {
           "id": "b",
-          "label": "Precision is 99%"
+          "label": "Precision is 99%",
+          "hint": ""
         },
         {
           "id": "c",
-          "label": "Accuracy can be misleading on imbalanced data"
+          "label": "Accuracy can be misleading on imbalanced data",
+          "hint": ""
         },
         {
           "id": "d",
-          "label": "The model is excellent"
+          "label": "The model is excellent",
+          "hint": ""
         },
         {
           "id": "unsure",
-          "label": "Not sure"
+          "label": "Not sure",
+          "hint": ""
         }
       ],
       "correct": "c"
@@ -819,23 +885,28 @@
       "options": [
         {
           "id": "a",
-          "label": "Accuracy and training time"
+          "label": "Accuracy and training time",
+          "hint": ""
         },
         {
           "id": "b",
-          "label": "Mean squared error and R²"
+          "label": "Mean squared error and R²",
+          "hint": ""
         },
         {
           "id": "c",
-          "label": "Number of epochs and learning rate"
+          "label": "Number of epochs and learning rate",
+          "hint": ""
         },
         {
           "id": "d",
-          "label": "Precision and recall"
+          "label": "Precision and recall",
+          "hint": ""
         },
         {
           "id": "unsure",
-          "label": "Not sure"
+          "label": "Not sure",
+          "hint": ""
         }
       ],
       "correct": "d",
@@ -856,23 +927,28 @@
       "options": [
         {
           "id": "a",
-          "label": "Situation, Task, Action, Result (STAR)"
+          "label": "Situation, Task, Action, Result (STAR)",
+          "hint": ""
         },
         {
           "id": "b",
-          "label": "A list of all the technologies you used"
+          "label": "A list of all the technologies you used",
+          "hint": ""
         },
         {
           "id": "c",
-          "label": "A general opinion about teamwork"
+          "label": "A general opinion about teamwork",
+          "hint": ""
         },
         {
           "id": "d",
-          "label": "Only the final outcome"
+          "label": "Only the final outcome",
+          "hint": ""
         },
         {
           "id": "unsure",
-          "label": "Not sure"
+          "label": "Not sure",
+          "hint": ""
         }
       ],
       "correct": "a"
@@ -892,23 +968,28 @@
       "options": [
         {
           "id": "a",
-          "label": "Re-explaining the context"
+          "label": "Re-explaining the context",
+          "hint": ""
         },
         {
           "id": "b",
-          "label": "Action: what YOU did"
+          "label": "Action: what YOU did",
+          "hint": ""
         },
         {
           "id": "c",
-          "label": "Situation"
+          "label": "Situation",
+          "hint": ""
         },
         {
           "id": "d",
-          "label": "Task"
+          "label": "Task",
+          "hint": ""
         },
         {
           "id": "unsure",
-          "label": "Not sure"
+          "label": "Not sure",
+          "hint": ""
         }
       ],
       "correct": "b",

@@ -36,6 +36,11 @@ def format_cf(cf: float) -> str:
 def _answer_text(kb: KnowledgeBase, fact: Answer) -> str:
     qid = fact["qid"]
     value = fact["value"]
+    question = kb.questions[qid]
+    if question["type"] == "number":
+        return f"{qid} = {value:g} {question['unit']}"
+    if value == "unsure":
+        return f"{qid} = not sure"
     selected = list(value) if isinstance(value, (list, tuple)) else [value]
     labels = ", ".join(kb.option_label(qid, item) for item in selected)
     text = f"{qid} = {labels}"

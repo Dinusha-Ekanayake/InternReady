@@ -29,6 +29,9 @@ def validate_answers(kb: KnowledgeBase, answers: Answers) -> None:
         question = kb.questions.get(question_id)
         if question is None:
             raise InvalidAnswer(f"Unknown question id: {question_id}")
+        if question["type"] == "number":
+            _validate_number(question_id, question, value)
+            continue
         if question["type"] == "multi" and not isinstance(value, (list, tuple)):
             raise InvalidAnswer(f"{question_id} expects a list of option ids")
         if question["type"] == "single" and isinstance(value, (list, tuple)):
@@ -39,6 +42,17 @@ def validate_answers(kb: KnowledgeBase, answers: Answers) -> None:
             raise InvalidAnswer(f"Invalid option for {question_id}: {value!r}")
         if question["type"] == "multi":
             _validate_multi(question_id, list(value))
+
+
+def _validate_number(question_id: str, question: dict, value: Any) -> None:
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        raise InvalidAnswer(f"{question_id} expects a number")
+    low, high, step = question["min"], question["max"], question["increment"]
+    if not low <= value <= high:
+        raise InvalidAnswer(f"{question_id} must be between {low:g} and {high:g}")
+    steps = (value - low) / step
+    if abs(steps - round(steps)) > 1e-9:
+        raise InvalidAnswer(f"{question_id} must be in steps of {step:g}")
 
 
 def _validate_multi(question_id: str, selected: list[str]) -> None:
@@ -57,6 +71,11 @@ def applies(kb: KnowledgeBase, question_id: str, answers: Answers) -> bool:
     role = answers.get(ROLE_QUESTION)
     if question["role"] is not None and question["role"] != role:
         return False
+    if question["kind"] == "mcq":
+        # Diagnostic checks run only for areas this interview actually covers.
+        area = kb.topics[question["topic"]]["area"]
+        if not kb.area_in_interview(area, answers.get("C2")):
+            return False
     required = question.get("requires")
     return required is None or answers.get(required["qid"]) == required["value"]
 
@@ -83,7 +102,14 @@ def question_payload(kb: KnowledgeBase, question_id: str, why_asking: str | None
         "stage": question["stage"],
         "type": question["type"],
         "text": question["text"],
-        "options": [{"id": o["id"], "label": o["label"]} for o in question["options"]],
+        "options": [
+            {"id": o["id"], "label": o["label"], "hint": o.get("hint", "")}
+            for o in question["options"]
+        ],
+        "min": question.get("min"),
+        "max": question.get("max"),
+        "step": question.get("increment"),
+        "unit": question.get("unit"),
         "is_follow_up": bool(question.get("follow_up")),
         "skippable": "skip" in kb.option_ids(question_id),
         "why_asking": why_asking or question["why_asking"],

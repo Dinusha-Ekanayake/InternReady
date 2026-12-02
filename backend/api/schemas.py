@@ -4,7 +4,7 @@ from typing import Literal
 
 from pydantic import BaseModel, Field
 
-AnswerValue = str | list[str]
+AnswerValue = int | float | str | list[str]
 
 
 class ConsultStepRequest(BaseModel):
@@ -17,14 +17,19 @@ class ConsultStepRequest(BaseModel):
 class OptionOut(BaseModel):
     id: str
     label: str
+    hint: str = ""
 
 
 class QuestionOut(BaseModel):
     id: str
     stage: Literal["context", "evidence", "diagnostic"]
-    type: Literal["single", "multi"]
+    type: Literal["single", "multi", "number"]
     text: str
     options: list[OptionOut]
+    min: float | None = None
+    max: float | None = None
+    step: float | None = None
+    unit: str | None = None
     is_follow_up: bool
     skippable: bool
     why_asking: str
@@ -44,7 +49,7 @@ class SummaryOut(BaseModel):
 class AreaStatusOut(BaseModel):
     area: str
     title: str
-    status: Literal["needs_attention", "weak_signal", "no_gap_found"]
+    status: Literal["needs_attention", "weak_signal", "no_gap_found", "not_in_interview"]
     importance: float
     gaps: list[str]
 
@@ -89,6 +94,8 @@ class PlanItemOut(BaseModel):
     confidence_status: Literal["strong", "suspected", "insufficient"]
     boost: float
     addresses: list[str]
+    reason: str
+    alternative: str
     scheduled: bool
     days: list[int]
     why: list[WhyStepOut]
@@ -133,6 +140,7 @@ class AssumptionOut(BaseModel):
     label: str
     cf: float
     reason: str
+    conditional_advice: list[str]
 
 
 class NotConsideredOut(BaseModel):
@@ -196,6 +204,9 @@ class RuleDocOut(BaseModel):
     cf: float | None
     evidence: list[str]
     plain_english: str
+    reason: str | None
+    rationale: str
+    weight_status: str
     source: str
     review_status: str
 
@@ -208,6 +219,7 @@ class ActivityOut(BaseModel):
     est_hours: float
     addresses: list[str]
     prerequisite_of: list[str]
+    alternative: str
 
 
 class GapFrameOut(BaseModel):

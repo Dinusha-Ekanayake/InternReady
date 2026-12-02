@@ -55,6 +55,9 @@ def walk(full_answers: dict[str, Any]) -> tuple[list[str], dict]:
 
 def random_answer(kb: KnowledgeBase, question_id: str, rng: random.Random) -> Any:
     question = kb.questions[question_id]
+    if question["type"] == "number":
+        steps = int(round((question["max"] - question["min"]) / question["increment"]))
+        return question["min"] + question["increment"] * rng.randint(0, steps)
     options = [o["id"] for o in question["options"]]
     if question["type"] == "single":
         return rng.choice(options)

@@ -93,3 +93,28 @@ def build_plan_why(
         )
     )
     return steps
+
+
+def summarise_reason(
+    kb: KnowledgeBase,
+    record: RecommendationRecord,
+    contributions: dict[str, list[Contribution]],
+    boosts: dict[str, tuple[float, str]],
+) -> str:
+    """A short plain-English 'because ...' built from the rules that fired."""
+    clauses: list[str] = []
+    for gap in record.gaps:
+        for contribution in aggregate(contributions.get(gap, [])).accepted:
+            template = kb.rule_docs[contribution.rule_id].get("reason")
+            if template:
+                clauses.append(template.format(topic=kb.gaps[gap]["title"]))
+    for rule_id in record.rule_ids:
+        if rule_id.startswith(("R-02", "P-")) and kb.rule_docs[rule_id].get("reason"):
+            clauses.append(kb.rule_docs[rule_id]["reason"])
+    if record.activity in boosts:
+        clauses.append(kb.rule_docs[boosts[record.activity][1]]["reason"])
+    unique = list(dict.fromkeys(clauses))
+    if not unique:
+        return ""
+    sentence = "; ".join(unique)
+    return f"Because {sentence}."

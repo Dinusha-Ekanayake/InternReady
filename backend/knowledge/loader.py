@@ -49,8 +49,19 @@ class KnowledgeBase:
                 return option
         raise KeyError(f"{question_id} has no option {option_id}")
 
-    def planning_value(self, question_id: str, option_id: str) -> float:
-        return float(self.option(question_id, option_id)["planning_value"])
+    def time_status_for(self, days: float) -> str:
+        for band in self.questions["C3"]["time_status_bands"]:
+            if days <= band["max_days"]:
+                return band["status"]
+        return self.questions["C3"]["time_status_bands"][-1]["status"]
+
+    def area_in_interview(self, area: str, components: list[str] | None) -> bool:
+        """Whether the known interview format covers an area (unknown covers all)."""
+        if not components:
+            return False
+        if "unknown" in components:
+            return True
+        return area in {self.component_area[c] for c in components}
 
     def topic_of(self, question_id: str) -> str | None:
         return self.questions[question_id].get("topic")

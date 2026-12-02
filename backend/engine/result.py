@@ -7,7 +7,7 @@ from engine.base import EngineBase
 from engine.certainty import ACTION_THRESHOLD, aggregate, label, status
 from engine.facts import FormatRelevance, FormatUnknown, RoleRelevance, TimeStatus
 from engine.planner import Candidate, build_plan, group_into_days
-from engine.why import build_plan_why
+from engine.why import build_plan_why, summarise_reason
 from knowledge.loader import KnowledgeBase
 
 
@@ -71,7 +71,9 @@ def _gap_entries(engine: EngineBase) -> list[dict]:
     return sorted(entries, key=lambda e: (-e["cf"], e["name"]))
 
 
-def _area_status(gaps: list[dict], relevance: dict, kb: KnowledgeBase) -> list[dict]:
+def _area_status(
+    gaps: list[dict], relevance: dict, kb: KnowledgeBase, components: list[str]
+) -> list[dict]:
     areas = []
     for area, info in kb.areas.items():
         in_area = [g for g in gaps if g["area"] == area]
@@ -79,6 +81,8 @@ def _area_status(gaps: list[dict], relevance: dict, kb: KnowledgeBase) -> list[d
             state = "needs_attention"
         elif in_area:
             state = "weak_signal"
+        elif not kb.area_in_interview(area, components):
+            state = "not_in_interview"
         else:
             state = "no_gap_found"
         areas.append(
@@ -132,6 +136,8 @@ def _plan_entry(
         "confidence_status": status(item.confidence),
         "boost": item.boost,
         "addresses": [kb.gaps[g]["title"] for g in record.gaps],
+        "reason": summarise_reason(kb, record, engine.contributions, engine.boosts),
+        "alternative": info.get("alternative", ""),
         "scheduled": scheduled,
         "days": days.get(item.activity_id, []),
         "why": build_plan_why(
@@ -189,7 +195,7 @@ def build_result(engine: EngineBase, answers: dict) -> dict:
     ]
     return {
         "summary": summary,
-        "area_status": _area_status(gaps, relevance, kb),
+        "area_status": _area_status(gaps, relevance, kb, list(answers["C2"])),
         "gaps": gaps,
         "plan": [_plan_entry(engine, i, True, day_map, precedes) for i in plan.scheduled],
         "extra_time": [_plan_entry(engine, i, False, {}, precedes) for i in plan.extra],

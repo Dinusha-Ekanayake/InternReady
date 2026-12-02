@@ -1,13 +1,14 @@
 """KB-6 Alternative-plan rules: conditional plans for an unknown interview format."""
 
 import compat  # noqa: F401  (must precede any experta import)
-from experta import MATCH
+from experta import MATCH, P
 
 from engine.facts import Answer, FormatUnknown, TimeStatus
 from engine.rule_dsl import kb_rule
 from knowledge.salience import SAL_ALTERNATIVE
 
 CODING_SHIFT_FRACTION = 0.4
+MINIMUM_PLAN_DAYS = 3
 
 
 class AlternativeRules:
@@ -65,6 +66,26 @@ class AlternativeRules:
                     "actions": [
                         "Move spare hours to your project walkthrough.",
                         "Review the evaluation choices you made in your project.",
+                    ],
+                },
+            ],
+        )
+
+    @kb_rule(
+        "ALT-03",
+        TimeStatus(days=P(lambda days: days <= MINIMUM_PLAN_DAYS)),
+        salience=SAL_ALTERNATIVE,
+    )
+    def minimum_plan_when_time_is_very_short(self):
+        self.offer_alternative(
+            "ALT-03",
+            "Minimum plan if time runs out",
+            [
+                {
+                    "condition": "If you cannot finish the whole plan",
+                    "actions": [
+                        "Do only the first two recommendations properly.",
+                        "Rehearse your answers out loud once, ideally with someone listening.",
                     ],
                 },
             ],

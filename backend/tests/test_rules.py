@@ -10,7 +10,7 @@ from engine.questions import InvalidAnswer
 from tests.conftest import gap_cfs, plan_ids, result_of, walk
 
 BASE = {
-    "C1": "se", "C2": ["coding", "technical", "project", "hr"], "C3": "d8_14", "C4": "h1_2",
+    "C1": "se", "C2": ["coding", "technical", "project", "hr"], "C3": 10, "C4": 1.5,
     "E1": "regular", "E2": "yes", "E3": "core", "E4": "confident", "E5": ["none"],
     "E6": "high", "E7": "yes",
     "SE_OOP_1": "b", "SE_DS_1": "c", "SE_CX_1": "c", "BEH_STAR_1": "a",
@@ -67,14 +67,27 @@ def test_other_roles_questions_are_ignored():
 
 def test_one_wrong_then_wrong_is_strong_evidence():
     result = result_of(with_changes(SE_OOP_1="a", SE_OOP_2="a"))
-    assert gap_cfs(result)["se_oop"] == pytest.approx(0.85)
+    assert gap_cfs(result)["se_oop"] == pytest.approx(0.75)
+
+
+def test_not_sure_is_weaker_evidence_than_a_wrong_answer():
+    wrong = gap_cfs(result_of(with_changes(SE_OOP_1="a", SE_OOP_2="a")))["se_oop"]
+    unsure = gap_cfs(result_of(with_changes(SE_OOP_1="unsure", SE_OOP_2="unsure")))["se_oop"]
+    assert unsure == pytest.approx(0.525)
+    assert unsure < wrong
+
+
+def test_not_sure_still_triggers_a_follow_up():
+    answers = {k: v for k, v in BASE.items() if not k.startswith(("SE_", "BEH_"))}
+    answers["SE_OOP_1"] = "unsure"
+    assert run_consultation(answers)["question"]["id"] == "SE_OOP_2"
 
 
 def test_wrong_then_right_gives_weaker_mixed_evidence():
     result = result_of(with_changes(SE_OOP_1="a", SE_OOP_2="c"))
     cf = gap_cfs(result)["se_oop"]
     assert cf == pytest.approx(0.4)
-    assert cf < 0.85
+    assert cf < 0.75
 
 
 def test_followup_evidence_is_not_double_counted():
@@ -127,7 +140,7 @@ def test_unanswered_follow_up_leads_to_a_labelled_low_confidence_assumption():
 def test_skipped_answers_are_ignored_and_reported():
     result = result_of(with_changes(E3="skip", E4="skip", E6="skip"))
     affected = {n["affected_rule"] for n in result["not_considered"]}
-    assert affected == {"D-07", "D-08", "D-12"}
+    assert affected == {"D-07", "D-07 and D-08", "D-12"}
     assert "project_ownership" not in gap_cfs(result)
 
 
@@ -142,13 +155,13 @@ def test_strong_student_gets_light_revision_not_invented_gaps():
 
 
 def test_short_time_defers_building_a_new_project():
-    result = result_of(with_changes(E2="no", C3="d3_7"))
+    result = result_of(with_changes(E2="no", C3=5))
     assert [d["activity_id"] for d in result["deferred"]] == ["build_small_project"]
     assert "build_small_project" not in plan_ids(result)
 
 
 def test_enough_time_allows_building_a_project():
-    result = result_of(with_changes(E2="no", C3="d15_plus", C4="h5_plus"))
+    result = result_of(with_changes(E2="no", C3=20, C4=5))
     assert result["deferred"] == []
     assert "build_small_project" in plan_ids(result)
 
@@ -157,7 +170,7 @@ def test_unknown_format_offers_alternative_plan_for_each_role():
     se = result_of(with_changes(C2=["unknown"]))
     assert [a["rule_id"] for a in se["alternative_plans"]] == ["ALT-01"]
     aiml_answers = {
-        "C1": "aiml", "C2": ["unknown"], "C3": "d8_14", "C4": "h1_2", "E1": "regular",
+        "C1": "aiml", "C2": ["unknown"], "C3": 10, "C4": 1.5, "E1": "regular",
         "E2": "yes", "E3": "core", "E4": "confident", "E5": ["none"], "E6": "high", "E7": "yes",
         "ML_EVAL_1": "a", "ML_OVER_1": "a", "ML_MET_1": "c", "BEH_STAR_1": "a",
     }
@@ -171,7 +184,7 @@ def test_known_format_has_no_alternative_plan():
 
 def test_prerequisites_come_first_in_the_plan():
     answers = {
-        "C1": "aiml", "C2": ["technical", "project"], "C3": "d8_14", "C4": "h3_4", "E1": "regular",
+        "C1": "aiml", "C2": ["technical", "project"], "C3": 10, "C4": 3.5, "E1": "regular",
         "E2": "yes", "E3": "some", "E4": "partly", "E5": ["none"], "E6": "high", "E7": "yes",
         "ML_EVAL_1": "b", "ML_EVAL_2": "c", "ML_OVER_1": "a", "ML_MET_1": "c", "BEH_STAR_1": "a",
     }
@@ -181,7 +194,7 @@ def test_prerequisites_come_first_in_the_plan():
 
 
 def test_plan_never_exceeds_the_time_budget():
-    result = result_of(with_changes(C3="d1_2", C4="h_lt1", SE_OOP_1="a", SE_OOP_2="a",
+    result = result_of(with_changes(C3=2, C4=0.5, SE_OOP_1="a", SE_OOP_2="a",
                                     SE_DS_1="a", SE_DS_2="a", E1="none"))
     scheduled = sum(item["hours"] for item in result["plan"])
     assert scheduled <= result["summary"]["total_hours"]
@@ -223,6 +236,12 @@ def test_trace_lists_fired_rules_in_salience_order_per_phase():
         {"C2": ["unknown", "coding"]},
         {"E5": ["none", "coding"]},
         {"C2": ["coding", "coding"]},
+        {"C3": "5"},
+        {"C3": 0},
+        {"C3": 2.5},
+        {"C4": 13},
+        {"C4": 1.25},
+        {"C3": True},
     ],
 )
 def test_invalid_answers_are_rejected(answers):
@@ -234,3 +253,56 @@ def test_concurrent_consultations_do_not_interfere():
     with ThreadPoolExecutor(max_workers=4) as pool:
         results = list(pool.map(lambda _: result_of(with_changes(SE_OOP_1="a", SE_OOP_2="a")), range(8)))
     assert all(r["gaps"] == results[0]["gaps"] for r in results)
+
+
+# ---- review fixes ---------------------------------------------------------------
+
+
+def test_testing_work_alone_is_not_an_ownership_gap():
+    result = result_of(with_changes(E3="docs_testing", E4="confident"))
+    assert "project_ownership" not in gap_cfs(result)
+
+
+def test_testing_work_that_cannot_be_explained_is_an_ownership_gap():
+    result = result_of(with_changes(E3="docs_testing", E4="partly"))
+    assert gap_cfs(result)["project_ownership"] == pytest.approx(0.42)
+
+
+def test_diagnostic_checks_only_cover_areas_in_the_interview():
+    asked, _ = walk(with_changes(C2=["project"]))
+    assert not [q for q in asked if q.startswith(("SE_", "BEH_"))]
+
+
+def test_unknown_format_runs_every_diagnostic_check():
+    asked, _ = walk(with_changes(C2=["unknown"]))
+    assert {"SE_OOP_1", "SE_DS_1", "SE_CX_1", "BEH_STAR_1"} <= set(asked)
+
+
+def test_area_not_in_the_interview_is_reported_as_such():
+    result = result_of(with_changes(C2=["coding"]))
+    status = {a["area"]: a["status"] for a in result["area_status"]}
+    assert status["behavioural"] == "not_in_interview"
+    assert status["coding"] == "no_gap_found"
+
+
+def test_exact_days_and_hours_set_the_time_budget():
+    summary = result_of(with_changes(C3=3, C4=2))["summary"]
+    assert (summary["days"], summary["hours_per_day"], summary["total_hours"]) == (3, 2, 6)
+    assert summary["time_status"] == "short"
+
+
+def test_assumption_comes_with_conditional_advice():
+    assumption = result_of(with_changes(E1="skip", E1b="skip"))["assumptions"][0]
+    assert len(assumption["conditional_advice"]) == 2
+
+
+def test_very_short_time_offers_a_minimum_plan():
+    rules = [a["rule_id"] for a in result_of(with_changes(C3=2))["alternative_plans"]]
+    assert rules == ["ALT-03"]
+
+
+def test_every_recommendation_has_a_reason_and_an_alternative():
+    result = result_of(with_changes(SE_OOP_1="a", SE_OOP_2="a", E7="no"))
+    for item in result["plan"]:
+        assert item["reason"].startswith("Because ")
+        assert item["alternative"]

@@ -25,7 +25,7 @@ def test_empty_answers_ask_for_the_role_first():
 
 def test_wrong_answer_returns_follow_up_with_reason():
     answers = {
-        "C1": "se", "C2": ["coding"], "C3": "d8_14", "C4": "h1_2", "E1": "regular",
+        "C1": "se", "C2": ["coding", "technical"], "C3": 10, "C4": 1.5, "E1": "regular",
         "E2": "no", "E5": ["none"], "E6": "high", "E7": "yes", "SE_OOP_1": "a",
     }
     body = step(answers).json()
@@ -73,7 +73,7 @@ def test_every_demo_case_completes_through_the_api():
 
 def test_knowledge_endpoint_exposes_rules_frames_and_questions():
     body = client.get("/api/knowledge").json()
-    assert len(body["rules"]) == 30
+    assert len(body["rules"]) == 31
     assert {r["review_status"] for r in body["rules"]} == {"draft"}
     assert body["activities"] and body["gaps"] and body["questions"]
     assert body["areas"]["fundamentals"] == "Technical fundamentals"

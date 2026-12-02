@@ -4,67 +4,191 @@
       "id": "D1",
       "title": "Follow-up confirms an OOP gap",
       "description": "SE student with full information. One wrong OOP answer triggers a follow-up question; a second wrong answer raises confidence from Suspected to Strong.",
-      "shows": ["System-led questions", "Level of assurance (CF grows with evidence)", "Explanations"],
+      "shows": [
+        "System-led questions",
+        "Level of assurance (CF grows with evidence)",
+        "Explanations"
+      ],
       "answers": {
-        "C1": "se", "C2": ["coding", "technical", "project", "hr"], "C3": "d8_14", "C4": "h1_2",
-        "E1": "regular", "E2": "yes", "E3": "core", "E4": "confident", "E5": ["none"], "E6": "high", "E7": "yes",
-        "SE_OOP_1": "a", "SE_OOP_2": "a", "SE_DS_1": "c", "SE_CX_1": "c", "BEH_STAR_1": "a"
+        "C1": "se",
+        "C2": [
+          "coding",
+          "technical",
+          "project",
+          "hr"
+        ],
+        "C3": 10,
+        "C4": 1.5,
+        "E1": "regular",
+        "E2": "yes",
+        "E3": "core",
+        "E4": "confident",
+        "E5": [
+          "none"
+        ],
+        "E6": "high",
+        "E7": "yes",
+        "SE_OOP_1": "a",
+        "SE_OOP_2": "a",
+        "SE_DS_1": "c",
+        "SE_CX_1": "c",
+        "BEH_STAR_1": "a"
       }
     },
     {
       "id": "D2",
       "title": "Several gaps, one ranked plan",
       "description": "SE student with OOP, coding and behavioural gaps. Several rules fire at once, evidence from different sources is combined, and the plan is ranked.",
-      "shows": ["Multiple solutions", "Conflict resolution and ranking", "Combining independent evidence (CF)"],
+      "shows": [
+        "Multiple solutions",
+        "Conflict resolution and ranking",
+        "Combining independent evidence (CF)"
+      ],
       "answers": {
-        "C1": "se", "C2": ["coding", "technical", "hr"], "C3": "d3_7", "C4": "h3_4",
-        "E1": "occasional", "E2": "yes", "E3": "some", "E4": "partly", "E5": ["coding"], "E6": "low", "E7": "no",
-        "SE_OOP_1": "a", "SE_OOP_2": "a", "SE_DS_1": "c", "SE_CX_1": "a", "SE_CX_2": "d",
-        "BEH_STAR_1": "b", "BEH_STAR_2": "a"
+        "C1": "se",
+        "C2": [
+          "coding",
+          "technical",
+          "hr"
+        ],
+        "C3": 5,
+        "C4": 3.5,
+        "E1": "occasional",
+        "E2": "yes",
+        "E3": "some",
+        "E4": "partly",
+        "E5": [
+          "coding"
+        ],
+        "E6": "low",
+        "E7": "no",
+        "SE_OOP_1": "a",
+        "SE_OOP_2": "a",
+        "SE_DS_1": "c",
+        "SE_CX_1": "a",
+        "SE_CX_2": "d",
+        "BEH_STAR_1": "b",
+        "BEH_STAR_2": "a"
       }
     },
     {
       "id": "D3",
       "title": "AI/ML: evaluation gap linked to the project",
-      "description": "AI/ML student with 3–7 days left. A confirmed evaluation gap chains through several rules to a project-specific recommendation, prerequisites are ordered, and the plan is fitted to the available hours.",
-      "shows": ["Multi-step reasoning chain", "Prerequisite ordering", "Time-fitted plan"],
+      "description": "AI/ML student with 5 days left. A confirmed evaluation gap chains through several rules to a project-specific recommendation, prerequisites are ordered, and the plan is fitted to the available hours.",
+      "shows": [
+        "Multi-step reasoning chain",
+        "Prerequisite ordering",
+        "Time-fitted plan"
+      ],
       "answers": {
-        "C1": "aiml", "C2": ["technical", "project"], "C3": "d3_7", "C4": "h1_2",
-        "E1": "regular", "E2": "yes", "E3": "some", "E4": "partly", "E5": ["none"], "E6": "medium", "E7": "yes",
-        "ML_EVAL_1": "b", "ML_EVAL_2": "c", "ML_OVER_1": "a", "ML_MET_1": "c", "BEH_STAR_1": "a"
+        "C1": "aiml",
+        "C2": [
+          "technical",
+          "project"
+        ],
+        "C3": 5,
+        "C4": 1.5,
+        "E1": "regular",
+        "E2": "yes",
+        "E3": "some",
+        "E4": "partly",
+        "E5": [
+          "none"
+        ],
+        "E6": "medium",
+        "E7": "yes",
+        "ML_EVAL_1": "b",
+        "ML_EVAL_2": "c",
+        "ML_OVER_1": "a",
+        "ML_MET_1": "c"
       }
     },
     {
       "id": "D4",
       "title": "Unknown interview format gives a Plan B",
       "description": "SE student who does not know the interview format. The main plan is built on what is known and a conditional alternative plan is offered.",
-      "shows": ["Alternative solutions", "Incomplete information"],
+      "shows": [
+        "Alternative solutions",
+        "Incomplete information"
+      ],
       "answers": {
-        "C1": "se", "C2": ["unknown"], "C3": "d3_7", "C4": "h1_2",
-        "E1": "none", "E2": "yes", "E3": "core", "E4": "confident", "E5": ["none"], "E6": "high", "E7": "yes",
-        "SE_OOP_1": "b", "SE_DS_1": "c", "SE_CX_1": "c", "BEH_STAR_1": "a"
+        "C1": "se",
+        "C2": [
+          "unknown"
+        ],
+        "C3": 5,
+        "C4": 1.5,
+        "E1": "none",
+        "E2": "yes",
+        "E3": "core",
+        "E4": "confident",
+        "E5": [
+          "none"
+        ],
+        "E6": "high",
+        "E7": "yes",
+        "SE_OOP_1": "b",
+        "SE_DS_1": "c",
+        "SE_CX_1": "c",
+        "BEH_STAR_1": "a"
       }
     },
     {
       "id": "D5",
       "title": "Skipped answers: ask, assume, ignore",
       "description": "SE student who skips several questions. The system asks a concrete follow-up, assumes a labelled value with low confidence when that is skipped too, and ignores rules whose evidence is missing.",
-      "shows": ["Incomplete information (ask / assume / ignore)", "Level of assurance"],
+      "shows": [
+        "Incomplete information (ask / assume / ignore)",
+        "Level of assurance"
+      ],
       "answers": {
-        "C1": "se", "C2": ["technical"], "C3": "d3_7", "C4": "h1_2",
-        "E1": "skip", "E1b": "skip", "E2": "yes", "E3": "skip", "E4": "skip", "E5": ["none"], "E6": "skip", "E7": "no",
-        "SE_OOP_1": "b", "SE_DS_1": "c", "SE_CX_1": "c", "BEH_STAR_1": "a"
+        "C1": "se",
+        "C2": [
+          "technical"
+        ],
+        "C3": 5,
+        "C4": 1.5,
+        "E1": "skip",
+        "E1b": "skip",
+        "E2": "yes",
+        "E3": "skip",
+        "E4": "skip",
+        "E5": [
+          "none"
+        ],
+        "E6": "skip",
+        "E7": "no",
+        "SE_OOP_1": "b",
+        "SE_DS_1": "c"
       }
     },
     {
       "id": "D6",
       "title": "No project and only two days left",
       "description": "AI/ML student with no project and two days left. Mentor heuristics defer building a new project and switch to presenting coursework instead; the plan is fitted to a small time budget.",
-      "shows": ["Heuristics over theory", "Conflict resolution", "Time-fitted plan"],
+      "shows": [
+        "Heuristics over theory",
+        "Conflict resolution",
+        "Time-fitted plan"
+      ],
       "answers": {
-        "C1": "aiml", "C2": ["project", "technical"], "C3": "d1_2", "C4": "h1_2",
-        "E1": "regular", "E2": "no", "E5": ["none"], "E6": "medium", "E7": "yes",
-        "ML_EVAL_1": "a", "ML_OVER_1": "a", "ML_MET_1": "c", "BEH_STAR_1": "a"
+        "C1": "aiml",
+        "C2": [
+          "project",
+          "technical"
+        ],
+        "C3": 2,
+        "C4": 1.5,
+        "E1": "regular",
+        "E2": "no",
+        "E5": [
+          "none"
+        ],
+        "E6": "medium",
+        "E7": "yes",
+        "ML_EVAL_1": "a",
+        "ML_OVER_1": "a",
+        "ML_MET_1": "c"
       }
     }
   ]

@@ -16,10 +16,10 @@ class ContextRules:
         salience=SAL_CONTEXT,
     )
     def derive_time_status(self, days, hours):
-        n_days = self.kb.planning_value("C3", days)
-        per_day = self.kb.planning_value("C4", hours)
+        n_days = float(days)
+        per_day = float(hours)
         total = round(n_days * per_day, 2)
-        time_status = self.kb.option("C3", days)["time_status"]
+        time_status = self.kb.time_status_for(n_days)
         self.declare(
             TimeStatus(status=time_status, days=n_days, hours_per_day=per_day, total_hours=total)
         )

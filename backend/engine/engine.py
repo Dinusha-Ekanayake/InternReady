@@ -6,6 +6,7 @@ from typing import Any
 import compat  # noqa: F401  (must precede any experta import)
 
 from engine.base import EngineBase
+from engine.certainty import EVIDENCE_CF_UNSURE
 from engine.facts import Answer
 from engine.questions import (
     Answers,
@@ -26,6 +27,7 @@ from knowledge.rules_recommend import RecommendationRules
 # Experta stores the running engine on the shared rule objects, so only one
 # consultation may run at a time.
 _ENGINE_LOCK = threading.Lock()
+UNSURE_OPTION = "unsure"
 
 
 class InternReadyEngine(
@@ -47,11 +49,12 @@ def build_answer_facts(kb: KnowledgeBase, answers: Answers) -> list[Answer]:
             continue
         value = answers[question_id]
         is_mcq = question["kind"] == "mcq"
+        unsure = is_mcq and value == UNSURE_OPTION
         facts.append(
             Answer(
                 qid=question_id,
                 value=tuple(value) if isinstance(value, (list, tuple)) else value,
-                cf=question["evidence_cf"],
+                cf=EVIDENCE_CF_UNSURE if unsure else question["evidence_cf"],
                 correct=(value == question["correct"]) if is_mcq else None,
                 topic=question.get("topic"),
                 step=question.get("step"),

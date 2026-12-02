@@ -8,10 +8,16 @@ from engine.facts import Answer
 from engine.rule_dsl import kb_rule
 from knowledge.salience import SAL_ASK, SAL_ASSUME_IGNORE
 
+# 'Occasional' is the middle option, so a wrong assumption is off by at most
+# one level, and evidence CF 0.5 cannot create an actionable gap on its own.
 ASSUMED_CODING_PRACTICE = "occasional"
+ASSUMPTION_ADVICE = (
+    "If you actually practise regularly, you can ignore any coding-practice advice.",
+    "If you have done no practice at all, add about 30 minutes of easy problems each day.",
+)
 
 # Skippable questions whose dependent rule is simply not used when skipped.
-IGNORABLE_QUESTIONS = {"E3": "D-07", "E4": "D-08", "E6": "D-12"}
+IGNORABLE_QUESTIONS = {"E3": "D-07", "E4": "D-07 and D-08", "E6": "D-12"}
 
 
 class MissingInformationRules:
@@ -46,6 +52,7 @@ class MissingInformationRules:
         self.assume(
             "MI-03", "E1", ASSUMED_CODING_PRACTICE, cf,
             "Coding practice stayed unknown after the follow-up question.",
+            ASSUMPTION_ADVICE,
         )
 
     @kb_rule(
